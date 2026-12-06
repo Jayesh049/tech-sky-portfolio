@@ -216,9 +216,13 @@ export function Work() {
                   <a className="btn btn-small" href={p.live} target="_blank" rel="noreferrer">
                     Open it
                   </a>
-                  <a className="linkish" href={p.code} target="_blank" rel="noreferrer">
-                    Read the source
-                  </a>
+                  {p.code ? (
+                    <a className="linkish" href={p.code} target="_blank" rel="noreferrer">
+                      Read the source
+                    </a>
+                  ) : (
+                    <span className="linkish">Source on request</span>
+                  )}
                 </div>
               </div>
             </article>
