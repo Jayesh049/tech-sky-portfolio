@@ -238,7 +238,7 @@ export function Experience() {
     <section className="sec sec-exp" id="experience">
       <div className="wrap">
         <TypedLine text={'SELECT * FROM roles ORDER BY started DESC;'} />
-        <h2 className="h2 h2-wide">Where the four years went.</h2>
+        <h2 className="h2 h2-wide">Where the years went.</h2>
 
         <ol className="timeline">
           {experience.map((e) => (

@@ -107,7 +107,7 @@ export const ICONS = {
 // ];
 // The host's section ids are historically mis-named relative to their content:
 // #work IS the projects gallery ("Three things I built end to end") and
-// #experience IS the job history ("Where the four years went"). The labels below
+// #experience IS the job history ("Where the years went"). The labels below
 // describe what the visitor gets, so "Work" deliberately opens #experience and
 // "Projects" opens #work. Not a typo. Four is structural: Mark.jsx emits exactly
 // four points and hero-sequence.css lays out repeat(4, ...).
