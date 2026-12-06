@@ -1,8 +1,8 @@
 // Content taken from jayesh049.github.io/portfolio and the resume behind it.
 export const profile = {
-  name: 'Jayesh Singh',
+  name: 'Jayesh Kumar Singh',
   first: 'Jayesh',
-  role: 'Full-Stack Engineer',
+  role: 'Full-Stack AI Engineer',
   available: 'Open to new roles',
   heroLine: 'One developer, the whole problem.',
   heroSub:
@@ -14,7 +14,7 @@ export const profile = {
     'I build with AI models too, and I am direct about how. Vibe coding is quick when the problem is shaped well enough for it. I write prompts the way I write functions: a clear contract, a known input, a checked output. It stays quick because I can tell when the model is wrong.',
   ],
   facts: [
-    { k: '4 yrs', v: 'shipping production software' },
+    { k: '3.5 yrs', v: 'shipping production software' },
     { k: '8.6', v: 'CGPA, B.Tech Information Technology' },
     { k: '100+', v: 'audit findings driven to closure' },
     { k: '5', v: 'teams, from startup to enterprise' },
@@ -58,9 +58,10 @@ export const disciplines = [
     more: { label: 'See the work', href: '#work' },
     line: 'APIs, auth and the schema they sit on.',
     skills: [
-      'Node.js, Express.js, Spring Boot',
-      'JWT auth and Spring Security',
-      'MySQL, MongoDB, Prisma',
+      'Node.js, Express.js, Fastify',
+      '.NET (C#) REST APIs',
+      'JWT and Azure AD role-based access',
+      'PostgreSQL, MySQL, MSSQL, MongoDB, Prisma',
       'File uploads, aggregations',
       'Query and API performance',
     ],
@@ -106,11 +107,11 @@ export const disciplines = [
     more: { label: 'See it in a fix', href: '#film' },
     line: 'Fast when it helps, checked because it can be wrong.',
     skills: [
-      'Prompt engineering as a real contract',
-      'AI-assisted build, reviewed line by line',
-      'Model output tested, never trusted raw',
-      'Scaffolding and migration at speed',
-      'Knowing which problems to keep by hand',
+      'OpenAI and Claude APIs in .NET and Node.js',
+      'RAG: embeddings and vector search',
+      'MCP servers and tool calling',
+      'Evaluation gates before a model is served',
+      'Safety checks before the model is called',
     ],
   },
 ];
@@ -119,23 +120,25 @@ export const work = [
   {
     name: 'SPECTRA Remediate',
     year: '2026',
-    kind: 'AI security command',
+    kind: 'AppSec remediation agent',
     description:
-      'Private AppSec product that runs detect, explain, fix, human review and verify. A finding is not closed until it is proven fixed. Multi-tenant console with posture scoring, severity-ranked findings, ZIP or folder upload, and GitHub App PRs per finding over a Fastify API, Next.js console and Postgres.',
-    stack: ['Next.js', 'Fastify', 'PostgreSQL', 'Python', 'Docker', '.NET'],
+      'Finds security bugs, writes one small fix per bug and keeps it only if a re-scan shows the bug is gone. A GitHub App opens the pull request after a person approves it, and it never merges on its own. On its labelled benchmark it found 21 of 21 seeded bugs, verified 12 of 14 fixes and rejected 14 of 14 fake fixes; its demo pull request passed CI and was merged. Multi-tenant console on a Fastify API, Next.js and PostgreSQL with row-level security.',
+    stack: ['TypeScript', 'Next.js', 'Fastify', 'PostgreSQL', 'GitHub App', 'Docker'],
     image: 'work/spectra.webp',
     code: 'https://github.com/Jayesh049/spectra-remediate',
     live: 'https://spectra-remediate-site.onrender.com/',
   },
   {
-    name: 'Agents Assemble',
+    name: 'Soft Wellness',
     year: '2026',
-    kind: 'Healthcare AI agent platform',
+    kind: 'Healthcare platform on an MCP server',
     description:
-      'Agentic AI over medical knowledge: 36+ MCP tools, RAG over medical textbooks with embeddings and pgvector, dual MCP transports plus a mirrored REST API, and a Next.js product UI with a Python Flask ML sidecar. Synthetic and educational, built end to end.',
-    stack: ['Next.js', 'TypeScript', 'MCP', 'RAG', 'PostgreSQL', 'Python'],
+      'A TypeScript Model Context Protocol server with 17 tools over Streamable HTTP and stdio, API-key protected, with FHIR patient context in each call. A red-flag screen answers emergencies before any model is called, and an imaging model answers only after it passes a held-out test (5 of 12 pass, AUROC 0.88 to 0.98). Started at the Agents Assemble hackathon. Sample data only, for education, not diagnosis.',
+    stack: ['TypeScript', 'MCP', 'Next.js', 'RAG', 'PostgreSQL', 'Python'],
     image: 'work/soft-wellness.webp',
-    code: 'https://github.com/Jayesh049/MCPServer',
+    // The repository is private until its public release; the card hides the
+    // source link while this is empty.
+    code: '',
     live: 'https://mcp-server-amber-two.vercel.app/',
   },
   {
@@ -153,37 +156,34 @@ export const work = [
 
 export const experience = [
   {
-    title: 'Consultant — IT (Full-Stack AI Engineer)',
-    company: 'Utility Powertech Limited',
-    date: 'Aug 2026 to now',
+    title: 'Consultant – IT (Full-Stack AI Engineer)',
+    company: 'Utility Powertech Ltd (UPL) · Client: EESL, Govt. of India PSU',
+    date: 'Sep 2026 to now',
     current: true,
     points: [
-      'Own prompt engineering end to end for OpenAI and Claude integrations on a client-facing product feature: design, test and iterate templates until output is consistently reliable and production-ready.',
-      'Integrated an LLM-powered assistant into .NET (C#) backend services, reducing manual review effort before output reached users, from prompt design through API integration.',
-      'Built and shipped Angular UI components consuming .NET REST APIs for core client-facing screens, working directly with product and design to ship iteratively.',
-      'Contributed React components that extend the product AI-assisted feature set, working across both Angular and React front ends on the same platform.',
+      'Integrate OpenAI and Claude APIs into .NET (C#) services for a client-facing feature, owning prompt design, testing and iteration until the output is production-ready.',
+      'Built an LLM assistant into the .NET backend that cuts the manual review needed before output reaches users.',
+      'Build Angular screens on .NET REST APIs and React components for the product AI-assisted features, working directly with product and design.',
     ],
   },
   {
-    title: 'Consultant — IT (Full-Stack Engineer, Contract)',
-    company: 'GA Digital Web Word Pvt. Ltd.',
+    title: 'Consultant – IT (Full-Stack Engineer, Contract)',
+    company: 'GA Digital Web Word Pvt. Ltd. · Client: EESL',
     date: 'Apr 2026 to Aug 2026',
     points: [
-      'Cut repeat support queries about 30% by building a RAG layer over internal documents (embeddings and vector search) exposed via REST APIs, tuning chunking against measured retrieval hit rates.',
-      'Cut document lookup and review time about 70% by shipping a multi-agent LLM (OpenAI/Claude) document-search and summarization assistant into the Node.js/.NET stack, with prompt templating, output validation and RBAC-gated access.',
-      'Delivered 3 production modules end to end (requirements to deploy) on Node.js/Express, .NET (C#) and React/Angular for Energy Efficiency Services Limited (EESL), a Government of India PSU, with zero missed release deadlines using AWS, Docker and GitHub Actions CI/CD.',
-      'Designed 6+ JWT-secured REST endpoints per module over MySQL, MSSQL and PostgreSQL, paired with reusable React/Angular components.',
+      'Built a RAG layer over EESL internal documents (embeddings and vector search) behind REST APIs, tuning chunking against measured retrieval hit rates; repeat support queries fell about 30%.',
+      'Shipped an LLM document-search and summary assistant with role-based access, cutting review time about 70%.',
+      'Delivered 3 production modules on Node.js, .NET (C#) and React/Angular with JWT-secured REST APIs, deployed with AWS, Docker and GitHub Actions.',
     ],
   },
   {
-    title: 'Consultant — IT (Full-Stack Engineer)',
+    title: 'Consultant – IT (Full-Stack Engineer)',
     company: 'SISL Infotech Pvt. Ltd.',
     date: 'Feb 2025 to Mar 2026',
     points: [
-      'Cut notification failures about 90% by building Dockerized email-notification microservices with retry logic, health monitoring and structured logging.',
-      'Cut manual compliance-review time about 60% by shipping LLM-powered auto-summarization of compliance findings and notification drafting into the production email-microservice pipeline.',
-      'Resolved 100+ compliance findings across 15+ enterprise site audits, building React/Angular dashboards over Node.js/.NET REST APIs backed by MySQL/MSSQL.',
-      'Secured 4 enterprise modules with JWT and Azure AD RBAC; delivered a compliance/approval system (SLA tracking, audit logs) and a role-based Bill Tracking System.',
+      'Built Dockerised email-notification microservices with retries, health checks and structured logging; notification failures fell about 90%.',
+      'Added LLM summaries of compliance findings to the email pipeline, cutting manual review time about 60%.',
+      'Resolved 100+ findings across 15+ site audits with React/Angular dashboards over Node.js and .NET APIs; Azure AD role-based access on 4 modules.',
     ],
   },
   {
@@ -191,9 +191,8 @@ export const experience = [
     company: 'iONE IT Solution Pvt. Ltd.',
     date: 'May 2024 to Jan 2025',
     points: [
-      'Sustained about 99% uptime engineering production database HA: schema design, indexing, backups, point-in-time recovery and standby replication.',
-      'Cut query times about 70% via EXPLAIN ANALYZE-driven tuning and indexing; automated backup, recovery and migration pipelines across environments.',
-      'Applied scikit-learn to production database telemetry for anomaly detection and query-performance forecasting, building feature pipelines for downstream ML and vector-search workloads.',
+      'Ran high-availability production databases: backups, point-in-time recovery and standby replication.',
+      'Cut query times about 70% with EXPLAIN ANALYZE tuning and indexing, and applied scikit-learn to telemetry for anomaly detection.',
     ],
   },
   {
@@ -201,8 +200,7 @@ export const experience = [
     company: 'AAL Infotech Pvt. Ltd.',
     date: 'Jul 2023 to Apr 2024',
     points: [
-      'Improved API response times about 60% building Node.js/Express REST APIs over MongoDB with schema and aggregation-pipeline design.',
-      'Built backend data pipelines and integrated AI/LLM APIs into Node.js/Express endpoints to power AI-driven product features.',
+      'Built Node.js/Express REST APIs on MongoDB with JWT auth, improving response times about 60%.',
     ],
   },
 ];

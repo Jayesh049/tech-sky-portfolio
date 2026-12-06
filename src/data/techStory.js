@@ -287,7 +287,7 @@ ORDER BY orders DESC;`,
       hi: 'query engineering.',
       text: 'Joins, window functions and index tuning behind audit dashboards and approval workflows, plus a year running Oracle Database in production.',
       caps: ['SQL', 'Joins', 'Aggregations', 'Query optimization', 'Indexing', 'Schema design'],
-      evidence: 'Cut slow-query times ~70% with MySQL/MSSQL tuning at SISL Infotech; ~99% uptime database engineering at iONE.',
+      evidence: 'Cut query times about 70% with EXPLAIN ANALYZE tuning at iONE; tuned MySQL/MSSQL indexes and stored procedures at SISL Infotech.',
     },
   },
 
@@ -621,7 +621,7 @@ export default async function TopicPage({ params }) {
   },
 
   postgresql: {
-    display: 'PostgreSQL + pgvector',
+    display: 'PostgreSQL',
     code: {
       file: 'nearest_chunks.sql',
       lang: 'sql',
@@ -659,9 +659,9 @@ LIMIT 5;`,
     expertise: {
       head: 'Relational rows',
       hi: 'and vectors.',
-      text: 'PostgreSQL for schema, migrations and vector search with pgvector, so retrieval for an agent is one indexed query next to the rest of the data.',
-      caps: ['PostgreSQL', 'pgvector', 'Vector search', 'HNSW indexing', 'Schema design', 'Migrations'],
-      evidence: 'pgvector search over 37 medical textbooks in the Healthcare AI Agent Platform; schema design and migration across MySQL, MSSQL and PostgreSQL at SISL Infotech.',
+      text: 'PostgreSQL for schema, migrations, row-level security and the embeddings behind retrieval, so an agent finds its context next to the rest of the data.',
+      caps: ['PostgreSQL', 'Row-level security', 'Embeddings for RAG', 'Vector search', 'Schema design', 'Migrations'],
+      evidence: 'RAG embeddings stored in PostgreSQL in Soft Wellness; row-level security per tenant in SPECTRA Remediate; schema design and migration across MySQL, MSSQL and PostgreSQL at SISL Infotech.',
     },
   },
 
@@ -935,7 +935,7 @@ await server.connect(new StdioServerTransport());
       hi: 'agents.',
       text: 'Model Context Protocol servers that give agents structured tools instead of free-text prompts, served locally and over HTTP from one tool layer.',
       caps: ['Model Context Protocol', 'Tool and function calling', 'Agent orchestration', 'Multi-step workflows', 'stdio and HTTP transports', 'Mirrored REST API'],
-      evidence: '36+ MCP tools behind agents in the Healthcare AI Agent Platform, over stdio and Streamable HTTP with a mirrored REST API.',
+      evidence: '17 MCP tools in Soft Wellness over Streamable HTTP and stdio, API-key protected, with FHIR patient context in each call.',
     },
   },
 };
@@ -948,7 +948,7 @@ export const finalStory = {
   areas: [
     { k: 'Frontend', v: 'React, Next.js, Angular, TypeScript' },
     { k: 'Backend', v: 'Node.js, Express, .NET (C#), Spring Boot' },
-    { k: 'Data', v: 'PostgreSQL + pgvector, MySQL, MongoDB' },
+    { k: 'Data', v: 'PostgreSQL, MySQL, MSSQL, MongoDB' },
     { k: 'AI', v: 'LLMs, RAG, MCP agents' },
     { k: 'Architecture', v: 'System design, OOP, microservices' },
     { k: 'Production engineering', v: 'Docker, CI/CD, AWS, incidents' },
