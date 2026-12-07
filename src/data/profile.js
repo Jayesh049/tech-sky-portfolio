@@ -127,6 +127,7 @@ export const work = [
     image: 'work/spectra.webp',
     code: 'https://github.com/Jayesh049/spectra-remediate',
     live: 'https://spectra-remediate-site.onrender.com/',
+    video: 'https://youtu.be/y8e8Ws2NfEU',
   },
   {
     name: 'Soft Wellness',
