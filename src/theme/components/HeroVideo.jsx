@@ -39,7 +39,7 @@ export default function HeroVideo({
       Full-stack AI, shipped to <em className="sq-accent">production</em>.
     </>
   ),
-  badge = "Open to remote · Noida, India · UTC+5:30",
+  badge = "Open to remote · Delhi NCR, India · UTC+5:30",
   // Ciridae's masthead is triadic: micro-label, centred mark, micro-label.
   flankLeft = "Automate the mundane",
   flankRight = "Accelerate the remarkable",

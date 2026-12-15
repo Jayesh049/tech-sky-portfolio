@@ -5,7 +5,7 @@ export const DEFAULT_INTRO = {
   eyebrow: "Introduction",
   greeting: "Hey, I'm",
   name: "Jayesh Kumar Singh",
-  role: "A Full-Stack Developer & AI Enthusiast",
+  role: "An Applied AI Engineer who ships full stack",
   // Author's own copy, kept verbatim. The em dashes are deliberate, which is
   // why scripts/selftest.mjs exempts the .cir-intro subtree from the em-dash
   // gate (banned stock words are still checked here). The original bundle

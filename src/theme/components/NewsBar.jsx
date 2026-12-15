@@ -12,9 +12,9 @@
 export default function NewsBar({
   items = [
     'Available',
-    'Sep 2026',
-    'Open to remote full-stack roles',
-    'Noida, India',
+    '15-day notice',
+    'Open to remote AI roles',
+    'Delhi NCR, India',
     'UTC+5:30',
   ],
   // RETIRED. The bar is the system's voice, not a place to sell: the header
