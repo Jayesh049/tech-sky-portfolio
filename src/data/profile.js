@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Jayesh Kumar Singh',
   first: 'Jayesh',
-  role: 'Full-Stack AI Engineer',
+  role: 'Applied AI Engineer',
   available: 'Open to new roles',
   heroLine: 'One developer, the whole problem.',
   heroSub:
@@ -159,7 +159,7 @@ export const experience = [
   {
     title: 'Consultant – IT (Full-Stack AI Engineer)',
     company: 'Utility Powertech Ltd (UPL) · Client: EESL, Govt. of India PSU',
-    date: 'Sep 2026 to now',
+    date: 'Aug 2026 to now',
     current: true,
     points: [
       'Integrate OpenAI and Claude APIs into .NET (C#) services for a client-facing feature, owning prompt design, testing and iteration until the output is production-ready.',
@@ -170,10 +170,10 @@ export const experience = [
   {
     title: 'Consultant – IT (Full-Stack Engineer, Contract)',
     company: 'GA Digital Web Word Pvt. Ltd. · Client: EESL',
-    date: 'Apr 2026 to Aug 2026',
+    date: 'Apr 2026 to Jul 2026',
     points: [
-      'Built a RAG layer over EESL internal documents (embeddings and vector search) behind REST APIs, tuning chunking against measured retrieval hit rates; repeat support queries fell about 30%.',
-      'Shipped an LLM document-search and summary assistant with role-based access, cutting review time about 70%.',
+      'Built a RAG layer over EESL internal documents (embeddings and vector search) behind REST APIs, tuning chunking against measured retrieval hit rates, so repeat support questions are answered from the documents.',
+      'Shipped an LLM document-search and summary assistant with role-based access, reducing manual document review.',
       'Delivered 3 production modules on Node.js, .NET (C#) and React/Angular with JWT-secured REST APIs, deployed with AWS, Docker and GitHub Actions.',
     ],
   },
@@ -182,8 +182,8 @@ export const experience = [
     company: 'SISL Infotech Pvt. Ltd.',
     date: 'Feb 2025 to Mar 2026',
     points: [
-      'Built Dockerised email-notification microservices with retries, health checks and structured logging; notification failures fell about 90%.',
-      'Added LLM summaries of compliance findings to the email pipeline, cutting manual review time about 60%.',
+      'Built Dockerised email-notification microservices with retries, health checks and structured logging, so notifications arrive reliably.',
+      'Added LLM summaries of compliance findings to the email pipeline, reducing manual review.',
       'Resolved 100+ findings across 15+ site audits with React/Angular dashboards over Node.js and .NET APIs; Azure AD role-based access on 4 modules.',
     ],
   },
@@ -193,7 +193,7 @@ export const experience = [
     date: 'May 2024 to Jan 2025',
     points: [
       'Ran high-availability production databases: backups, point-in-time recovery and standby replication.',
-      'Cut query times about 70% with EXPLAIN ANALYZE tuning and indexing, and applied scikit-learn to telemetry for anomaly detection.',
+      'Tuned slow queries with EXPLAIN ANALYZE and indexing, and applied scikit-learn to telemetry for anomaly detection.',
     ],
   },
   {
@@ -201,7 +201,7 @@ export const experience = [
     company: 'AAL Infotech Pvt. Ltd.',
     date: 'Jul 2023 to Apr 2024',
     points: [
-      'Built Node.js/Express REST APIs on MongoDB with JWT auth, improving response times about 60%.',
+      'Built Node.js/Express REST APIs on MongoDB with JWT auth, and tuned their response times.',
     ],
   },
 ];
