@@ -163,6 +163,7 @@ export default function HeroVideo({
     ready.current = true;
     v.muted = true;
     v.load();
+    if (document.hidden || !onScreen.current || hidden.current || userPaused.current) return;
     v.play().catch(() => {
       // Autoplay refused: the still stays, and the toggle is never offered.
     });
@@ -185,9 +186,10 @@ export default function HeroVideo({
   useEffect(() => {
     const v = video.current;
     const hero = v?.closest("section");
-    if (!v || !hero) return undefined;
+    if (!v || !hero || !window.IntersectionObserver) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       onScreen.current = Boolean(entry?.isIntersecting);
+      hero.toggleAttribute("data-offscreen", !onScreen.current);
       if (onScreen.current) play();
       else v.pause();
     });
