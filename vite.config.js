@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'lab.html'],
+      input: ['index.html', 'overview.html', 'lab.html'],
       output: {
         manualChunks: {
           three: ['three'],
