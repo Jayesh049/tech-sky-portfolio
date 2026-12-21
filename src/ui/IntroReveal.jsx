@@ -5,16 +5,8 @@ export const DEFAULT_INTRO = {
   eyebrow: "Introduction",
   greeting: "Hey, I'm",
   name: "Jayesh Kumar Singh",
-  role: "An Applied AI Engineer who ships full stack",
-  // Author's own copy, kept verbatim. The em dashes are deliberate, which is
-  // why scripts/selftest.mjs exempts the .cir-intro subtree from the em-dash
-  // gate (banned stock words are still checked here). The original bundle
-  // lede is below; it tripped the "solutions" rule.
-  // lede: "I build scalable products, solve real-world problems, and love turning ideas into impactful solutions.",
-  lede:
-    "A sharp observer and creative problem-solver—I find the right path, think beyond the obvious, and turn ideas into lovely outcomes with GenAI. I’m an approach-finder, path-maker, and perfectionist—turning ideas into reality through inventive thinking and GenAI.",
-  // Same remapping as DEFAULT_PATHS in HeroPaths.jsx; see the note there.
-  // Originals: #work / #projects / #skills / #about.
+  role: "Full-Stack AI Engineer",
+  lede: "I build enterprise workflows in Angular and .NET. In my projects I explore a related question. How can a reviewer tell when to trust an AI result?",
   links: [
     { key: "work", title: "Work", sub: "Experience", href: "#experience" },
     { key: "projects", title: "Projects", sub: "Ideas to reality", href: "#work" },

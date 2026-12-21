@@ -11,10 +11,17 @@
     "build": "vite build",
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
-    "test:site": "node scripts/selftest.mjs"
+    "test:site": "node scripts/test-portfolio.mjs",
+    "test:lab:legacy": "node scripts/selftest.mjs"
   },
   "dependencies": {
     "@codesandbox/sandpack-react": "^2.20.0",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.3.1",
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
     "gsap": "^3.12.5",

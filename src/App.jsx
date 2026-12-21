@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import Hero from './ui/Hero.jsx';
-import { About, Stack, Work, Experience, Contact, Nav, Footer } from './ui/Sections.jsx';
+import { About, Work, Experience, Contact } from './ui/Sections.jsx';
 import Film from './ui/Film.jsx';
 import NewsBar from './theme/components/NewsBar.jsx';
 import SiteHeader from './theme/components/SiteHeader.jsx';
@@ -41,6 +41,17 @@ function HeroFallback() {
 export default function App() {
   useReveal();
   useScrollMotion();
+
+  // React mounts after the browser's initial attempt to follow a fragment.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return;
+    let live = true;
+    document.fonts.ready.then(() => {
+      if (live) target.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => { live = false; };
+  }, []);
 
   // Pause every looping animation when the tab is hidden.
   useEffect(() => {

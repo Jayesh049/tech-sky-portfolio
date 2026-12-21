@@ -5,7 +5,7 @@ import { asset, LINKS, openEmail } from "./site.js";
  * Port of portfolio-next/components/SiteFooter.tsx.
  */
 export default function SiteFooter({
-  meta = "Jayesh Kumar Singh · Applied AI Engineer · B.Tech IT, CGPA 8.6",
+  meta = "Jayesh Kumar Singh · Full-Stack AI Engineer · B.Tech IT, CGPA 8.6",
   links = LINKS,
 }) {
   return (
