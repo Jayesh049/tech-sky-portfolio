@@ -403,8 +403,11 @@ img {
   inset: 0;
   z-index: -2;
 }
+.hero-canvas { overflow: hidden; }
 .hero-canvas canvas {
   display: block;
+  /* Only the displayed height follows the text. Three owns the pixels. */
+  height: var(--sky-display-height, 100%) !important;
 }
 
 /* what a visitor sees before the scene arrives, and if it never does */

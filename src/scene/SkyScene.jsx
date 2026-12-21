@@ -1,5 +1,5 @@
-import { Suspense, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Suspense, useLayoutEffect, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Environment } from '@react-three/drei/core/Environment.js';
 import { Lightformer } from '@react-three/drei/core/Lightformer.js';
 import { AdaptiveDpr } from '@react-three/drei/core/AdaptiveDpr.js';
@@ -16,6 +16,38 @@ preloadLogos(techs.map((t) => t.id));
 
 const RADIUS = 14;
 const target = new Vector3();
+
+// A mobile card can resize several times during one build. Keep the backing
+// store viewport-sized and project the scene for the actual display rectangle.
+// This avoids reallocating depth and color attachments for each panel change.
+function DisplayProjection() {
+  const gl = useThree(s => s.gl);
+  const invalidate = useThree(s => s.invalidate);
+  const aspect = useRef(0);
+  useLayoutEffect(() => {
+    const canvas = gl.domElement;
+    const host = canvas.closest('.hero-canvas');
+    const sync = () => {
+      if (!host?.clientWidth || !host.clientHeight) return;
+      aspect.current = host.clientWidth / host.clientHeight;
+      host.style.setProperty('--sky-display-height', host.clientHeight + 'px');
+      invalidate();
+    };
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(host);
+    return () => {
+      observer.disconnect();
+      host.style.removeProperty('--sky-display-height');
+    };
+  }, [gl, invalidate]);
+  useFrame(({ camera }) => {
+    if (!aspect.current || camera.aspect === aspect.current) return;
+    camera.aspect = aspect.current;
+    camera.updateProjectionMatrix();
+  }, -1);
+  return null;
+}
 
 function Rig() {
   // Lerped, never applied raw: the scroll driver can jump `view.parallax` by a
@@ -117,6 +149,8 @@ export default function SkyScene({ light = false, reduced = false, active = true
 
   return (
     <Canvas
+      style={{ height: '100svh', overflow: 'visible', pointerEvents: 'none' }}
+      resize={{ scroll: false }}
       dpr={light ? [1, 1.25] : [1, 2]}
       // Never 'never': invalidate() is a no-op there, so a canvas parked in
       // that state can never repaint itself. 'demand' still stops useFrame
@@ -133,6 +167,7 @@ export default function SkyScene({ light = false, reduced = false, active = true
       }}
       camera={{ position: [0, -2.6, RADIUS], fov: 45, near: 0.1, far: 600000 }}
     >
+      <DisplayProjection />
       <Suspense fallback={null}>
         <SkyDome />
         <CloudLayer light={light} still={reduced} />

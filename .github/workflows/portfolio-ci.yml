@@ -30,3 +30,21 @@ jobs:
           sudo apt-get install -y poppler-utils
           test "$(pdfinfo dist/Resume.pdf | awk '/^Pages:/{print $2}')" = 2
           pdftotext dist/Resume.pdf - | grep -q 'Selected projects'
+  playback:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_BASE: /tech-sky-portfolio/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:playback
