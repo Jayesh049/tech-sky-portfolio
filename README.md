@@ -1,17 +1,17 @@
 # Tech Sky · Jayesh Kumar Singh
 
-[Portfolio](https://jayesh049.github.io/tech-sky-portfolio/) · [Interactive lab](https://jayesh049.github.io/tech-sky-portfolio/lab.html) · [Two-page resume](https://jayesh049.github.io/tech-sky-portfolio/Resume.pdf) · [Contributing](CONTRIBUTING.md)
+[Portfolio](https://jayesh049.github.io/tech-sky-portfolio/) · [Project overview](https://jayesh049.github.io/tech-sky-portfolio/overview.html) · [Two-page resume](https://jayesh049.github.io/tech-sky-portfolio/Resume.pdf) · [Contributing](CONTRIBUTING.md)
 
-The portfolio has two entry points. Readers can inspect three engineering projects, experience and contact links without running JavaScript. The interactive lab keeps the WebGL technology demos, four-step review deck, video and contact form on a separate route.
+The homepage opens the original interactive portfolio with its animated introduction, WebGL technology demos, four-step review deck, video and contact form. A project overview in the footer works without JavaScript. Existing lab links still work.
 
-![Desktop homepage with project and resume actions](docs/home.jpg)
+![Desktop overview with project and resume actions](docs/home.jpg)
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-  Build[Vite build] --> Home[Static HTML and CSS]
-  Build --> Lab[React lab]
+  Build[Vite build] --> Home[Project overview]
+  Build --> Lab[Interactive homepage]
   Home --> Resume[Resume PDF]
   Home --> Links[Code and case studies]
   Home --> Lab
@@ -21,7 +21,7 @@ flowchart TD
   Scenes --> Graphics[Optional WebGL renderer]
 ```
 
-The landing page uses native links and disclosures. The lab uses React, Zustand, GSAP and React Three Fiber. The browser loads fonts from the deployed site. Attribution and license text accompany those files. The email link works independently of the optional external form service.
+The overview uses native links and disclosures. The homepage uses React, Zustand, GSAP and React Three Fiber. The browser loads fonts from the deployed site. Attribution and license text accompany those files. The email link works independently of the optional external form service.
 
 ## Run and check
 
@@ -50,8 +50,8 @@ The test starts a local preview. It checks navigation, keyboard controls, horizo
 
 | Path | Responsibility |
 | --- | --- |
-| index.html and src/portfolio.css | Overview, metadata, case studies, responsive layout and keyboard focus |
-| lab.html and src/main.jsx | Interactive entry point, local fonts and styles |
+| overview.html and src/portfolio.css | Overview, metadata, case studies, responsive layout and keyboard focus |
+| index.html, lab.html and src/main.jsx | Interactive entry point, local fonts and styles |
 | src/data/profile.js and src/data/techStory.js | Lab project descriptions, roles and technology examples |
 | src/ui/ and src/scene/ | Code panels, accessible deck and graphics |
 | public/Resume.pdf | One public resume shared by both pages |

@@ -40,6 +40,9 @@ export default function SiteFooter({
               Résumé
             </a>
           </li>
+          <li>
+            <a className="sq-nav-link" href={asset("overview.html")}>Project overview</a>
+          </li>
         </ul>
       </div>
     </footer>

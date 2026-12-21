@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Jayesh Kumar Singh | Full-Stack AI Engineer</title>
   <meta name="description" content="Full-stack AI engineer in Noida, India. Explore my work on .NET enterprise applications, retrieval, software security and model evaluation.">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#0b0b0b">
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%mark.svg">
   <link rel="canonical" href="https://jayesh049.github.io/tech-sky-portfolio/">
   <meta property="og:type" content="website">
@@ -23,127 +23,10 @@
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Jayesh Kumar Singh","jobTitle":"Full-Stack AI Engineer","url":"https://jayesh049.github.io/tech-sky-portfolio/","sameAs":["https://github.com/Jayesh049","https://www.linkedin.com/in/singhkjayesh/"],"knowsAbout":["ASP.NET Core","TypeScript","Retrieval-augmented generation","Model Context Protocol","PostgreSQL"]}
   </script>
-  <link rel="stylesheet" href="/src/portfolio.css">
 </head>
-<body id="top">
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="wrap">
-    <a class="brand" href="#top"><img src="%BASE_URL%mark.svg" width="34" height="34" alt="">Jayesh Kumar Singh</a>
-    <nav aria-label="Portfolio"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#stack">Skills</a><a href="#contact">Contact</a></nav>
-    <a class="git" href="https://github.com/Jayesh049">GitHub <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-  </header>
-  <main id="main">
-    <section class="intro wrap" id="about" aria-labelledby="name">
-      <div>
-        <p class="eyebrow"><i></i> Full-stack AI engineer</p>
-        <h1 id="name">Jayesh<br><em>Kumar Singh</em></h1>
-        <p class="summary">I build document search and approval workflows with Angular and .NET at EESL. Outside work, I build tools that help developers decide whether a proposed fix is ready for review.</p>
-        <div class="actions">
-          <a class="button" download="Jayesh_Kumar_Singh_Resume.pdf" href="%BASE_URL%Resume.pdf">Download resume <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></a>
-          <a href="#work">View projects <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <figure>
-        <picture><source media="(max-width: 600px)" srcset="%BASE_URL%media/hero-640.webp">
-          <img fetchpriority="high" src="%BASE_URL%media/hero-1112.webp" alt="An engineer working by a sunlit window" width="1112" height="834">
-        </picture>
-        <figcaption><span>Noida, India &nbsp; / &nbsp; UTC+5:30</span><span class="open">Open to remote work</span></figcaption>
-      </figure>
-    </section>
-    <section id="work" class="wrap">
-      <div class="heading"><h2>Selected work</h2><a href="https://github.com/Jayesh049?tab=repositories">All repositories <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-      <article id="spectra">
-        <div class="shot slate"><img loading="lazy" src="%BASE_URL%work/spectra.webp" width="1024" height="481" alt="SPECTRA's four-stage code review interface"></div>
-        <div>
-          <p class="eyebrow">01 &nbsp; / &nbsp; Developer tools</p>
-          <h3>SPECTRA Remediate</h3>
-          <p>I built a tool that checks proposed security fixes before they reach a reviewer. In my seeded benchmark, 12 of 14 eligible findings led to fixes that passed static checks.</p>
-          <p class="stack">TypeScript · Fastify · Next.js · PostgreSQL</p>
-          <div class="links"><a href="https://github.com/Jayesh049/spectra-remediate">Source code</a><a href="https://github.com/Jayesh049/spectra-demo/pull/1">Example PR</a><a href="https://spectra-remediate-site.onrender.com/">Live demo</a><a href="https://youtu.be/y8e8Ws2NfEU">Video</a></div>
-          <details>
-            <summary>How the patch review works</summary>
-            <ol class="flow"><li>Finding</li><li>Patch</li><li>Recheck</li><li>Review</li></ol>
-            <p>SPECTRA detected all 21 findings in my test fixtures. Seven lacked a matching repair strategy. Of the 14 remaining findings, 12 fixes passed static checks. SPECTRA declined two rewrites because it could not identify the SQL dialect.</p>
-            <p>What if the patch only adds a comment? The check rejected all 14 of those controls. A developer still needs to review behavior and run the project tests. This small benchmark cannot predict performance on another team's code.</p>
-          </details>
-        </div>
-      </article>
-      <article id="wellness">
-        <div class="shot ice"><img loading="lazy" src="%BASE_URL%work/soft-wellness.webp" width="1024" height="486" alt="Soft Wellness educational search and report interface"></div>
-        <div>
-          <p class="eyebrow">02 &nbsp; / &nbsp; Applied AI &nbsp; · &nbsp; Team project</p>
-          <h3>Soft Wellness</h3>
-          <p>I co-built an educational app for exploring sample reports and medical texts. Its Model Context Protocol server exposes tools for retrieval and analysis. The project is for learning only and has no clinical validation.</p>
-          <p class="stack">TypeScript · MCP · Python · PyTorch · Prisma</p>
-          <div class="links"><a href="https://github.com/Jayesh049/soft-wellness">Source code</a><a href="https://github.com/Jayesh049/soft-wellness/tree/5b2a2c2490bf5920d4c8f099c904f33e6e58e604#try-the-mcp-server">Local demo</a></div>
-          <details>
-            <summary>How model eligibility works</summary>
-            <ol class="flow"><li>Test set</li><li>Metrics</li><li>Policy</li><li>Serve or hold</li></ol>
-            <p>In the project's evaluation summary, seven of twelve imaging tasks are withheld. Five are available, including a lung task with a baseline caveat and a skin model assessed under an earlier policy.</p>
-            <p>The report parser has a separate test suite of 2,000 synthetic reports. Rule-generated labels help catch regressions but cannot establish accuracy on patient reports. Use fictional inputs only.</p>
-          </details>
-        </div>
-      </article>
-      <article id="eat-fit">
-        <div class="shot clay"><img loading="lazy" src="%BASE_URL%work/eatfit.webp" width="1340" height="767" alt="Eat Fit meal plan storefront"></div>
-        <div>
-          <p class="eyebrow">03 &nbsp; / &nbsp; Backend engineering</p>
-          <h3>Eat Fit</h3>
-          <p>What happens when a payment succeeds but the browser closes? I built a meal-plan checkout where the server calculates prices and reconciles payment status after the customer leaves the page.</p>
-          <p class="stack">Node.js · Express · MongoDB · React</p>
-          <div class="links"><a href="https://github.com/Jayesh049/FoodApp_Backend">API source</a><a href="https://github.com/Jayesh049/FoodApp_Frontend">UI source</a><a href="https://foodapp-frontend-z1zg.onrender.com/">Live demo</a></div>
-          <details>
-            <summary>Follow a checkout</summary>
-            <ol class="flow"><li>Cart</li><li>Server price</li><li>Payment</li><li>Reconcile</li></ol>
-            <p>The browser submits the plan selection. The API looks up prices, creates the payment order and checks the provider's confirmation. Webhooks and reconciliation give the server a second path to learn the outcome.</p>
-            <p>A useful test is to deliver the same confirmation twice and check that the booking changes state only once. The API repository includes the booking controller and test setup.</p>
-          </details>
-        </div>
-      </article>
-    </section>
-    <section class="band" id="film">
-      <div class="wrap">
-        <div><p class="eyebrow">Interactive studio</p><h2>See the stack in motion.</h2>
-          <p>Pick a technology to explore its code and a 3D build sequence, or step through a four-card code review.</p></div>
-        <div class="options"><a href="%BASE_URL%lab.html#stack">Explore the 3D lab <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="%BASE_URL%lab.html#film">Walk through a fix <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
-      </div>
-    </section>
-    <section class="wrap split" id="experience">
-      <div><p class="eyebrow">Since July 2023</p><h2>Experience</h2></div>
-      <div>
-        <div class="job"><p class="date">Apr 2026 – Present</p><h3>Consultant – IT · EESL engagement</h3>
-          <p>I work on document retrieval, access approvals and offboarding in Angular and .NET. I built search and summarization over internal documents with role-based access and output checks.</p>
-          <p class="note">One continuous client engagement through GA Digital Web Word Pvt. Ltd. (Apr – Aug 2026) and Utility Powertech Ltd (Sep 2026 – present).</p>
-        </div>
-        <div class="job"><p class="date">Feb 2025 – Mar 2026</p><h3>Consultant – IT · SISL Infotech</h3><p>I built email services with retries, health checks and structured logs, added LLM summaries to compliance reviews and tuned SQL queries.</p></div>
-        <div class="job"><p class="date">May 2024 – Jan 2025</p><h3>Database Engineer · iONE IT Solution</h3><p>I managed backups, point-in-time recovery and standby replication, and used database telemetry to study anomalies.</p></div>
-        <div class="job"><p class="date">Jul 2023 – Apr 2024</p><h3>Backend Engineer · AAL Infotech</h3><p>I built Node.js and Express APIs with JWT authentication and MongoDB aggregation pipelines.</p></div>
-      </div>
-    </section>
-    <section class="wrap split" id="stack">
-      <div><p class="eyebrow">Tools &amp; training</p><h2>Skills</h2></div>
-      <div>
-        <dl>
-          <dt>Applied AI</dt><dd>Retrieval-augmented generation (RAG), embeddings, tool calling, MCP and evaluation design</dd>
-          <dt>Backend</dt><dd>C#, ASP.NET Core, Node.js, Python, PostgreSQL, MySQL and SQL Server</dd>
-          <dt>Product delivery</dt><dd>TypeScript, Angular, React, Next.js, Docker and GitHub Actions</dd>
-        </dl>
-        <h3>Education</h3><p>B.Tech in Information Technology · 2019–2023<br>Dr. Akhilesh Das Gupta Institute of Technology and Management, Delhi · 8.6/10 CGPA</p>
-        <details><summary>Courses and certificates</summary><p>DSA and OOP, takeUforward (2026) · Machine Learning A–Z, Udemy (2023) · React, Internshala (2023) · Web Development, Internshala (2021)</p></details>
-      </div>
-    </section>
-  </main>
-  <footer id="contact">
-    <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h2>Let’s work together.</h2>
-      <p>I’m open to full-stack and applied AI roles in India and remote teams worldwide.</p>
-      <a class="mail" href="mailto:jayesh.singh431@gmail.com">jayesh.singh431@gmail.com <svg width="16" height="16" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-      <div class="foot"><div class="links">
-        <a href="https://github.com/Jayesh049">GitHub</a><a href="https://www.linkedin.com/in/singhkjayesh/">LinkedIn</a>
-        <a href="%BASE_URL%Resume.pdf">Resume (PDF, 2 pages)</a><a href="%BASE_URL%lab.html#contact">Contact form</a>
-      </div><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
-    </div>
-  </footer>
-</body>
+<body>
+    <div id="root"></div>
+    <noscript>These animations need JavaScript. <a href="%BASE_URL%overview.html">Read my portfolio</a> or <a href="mailto:jayesh.singh431@gmail.com">email me</a>.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

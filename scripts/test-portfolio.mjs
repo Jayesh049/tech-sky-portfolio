@@ -18,10 +18,10 @@ const checked = async page => {
 
 try {
   const page = await checked(await browser.newPage({ reducedMotion: 'reduce' }));
-  await page.goto(url);
+  await page.goto(new URL('overview.html', url).href);
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('h1').count(), 1);
-  assert.equal(await page.locator('script[src]').count(), 0, 'Homepage should be static');
+  assert.equal(await page.locator('script[src]').count(), 0, 'Overview should be static');
   const schema = JSON.parse(await page.locator('[type="application/ld+json"]').textContent());
   assert.equal(schema.name, 'Jayesh Kumar Singh');
   assert.equal(await page.locator('article').count(), 3);
@@ -74,8 +74,13 @@ try {
       return type.startsWith('webgl') ? null : get.call(this, type, ...args);
     };
   });
+  await lab.goto(url);
+  await lab.locator('.hero-canvas').waitFor({ state: 'attached' });
+  assert.equal(await lab.locator('a[href$="overview.html"]').count(), 1);
+  console.log('Interactive portfolio is the homepage');
   for (const anchor of ['stack', 'film', 'contact']) {
-    await lab.goto(new URL('lab.html#' + anchor, url).href);
+    await lab.goto('about:blank');
+    await lab.goto(new URL('#' + anchor, url).href);
     await lab.waitForFunction(id => {
       const rect = document.getElementById(id)?.getBoundingClientRect();
       return rect && rect.top < innerHeight && rect.bottom > 0;
