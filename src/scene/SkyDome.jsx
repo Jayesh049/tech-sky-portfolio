@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Sky } from '@react-three/drei';
+import { Sky } from '@react-three/drei/core/Sky.js';
 import { Vector3 } from 'three';
 import { atmo, STORM, CLEAR } from './state.js';
 

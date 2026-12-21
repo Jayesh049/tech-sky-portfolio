@@ -1,4 +1,5 @@
-import { Vector3 } from 'three';
+// Keep the timeline state independent of the asynchronously loaded renderer.
+const coordinates = ([x, y, z]) => ({ x, y, z });
 
 // Values that change every frame live here, not in React state.
 // GSAP tweens these plain objects and useFrame reads them, so a running
@@ -53,7 +54,7 @@ export const BLOOM_REST = 0.4;
 export const BLOOM_PEAK = 1.3;
 
 export const sky = {
-  sun: new Vector3(...DAY_SUN),
+  sun: coordinates(DAY_SUN),
   // Blue scattering. Raise it and the day deepens; raise it with a low sun and
   // the long path through the atmosphere turns the whole band red.
   rayleigh: DAY_RAYLEIGH,
@@ -95,7 +96,7 @@ export function resetLogo() {
 }
 
 export function setEveningNow() {
-  sky.sun.set(...EVENING_SUN);
+  Object.assign(sky.sun, coordinates(EVENING_SUN));
   sky.rayleigh = EVENING_RAYLEIGH;
   sky.turbidity = EVENING_TURBIDITY;
   sky.mie = EVENING_MIE;
@@ -104,7 +105,7 @@ export function setEveningNow() {
 }
 
 export function setDayNow() {
-  sky.sun.set(...DAY_SUN);
+  Object.assign(sky.sun, coordinates(DAY_SUN));
   sky.rayleigh = DAY_RAYLEIGH;
   sky.turbidity = DAY_TURBIDITY;
   sky.mie = DAY_MIE;

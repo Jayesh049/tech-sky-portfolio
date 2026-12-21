@@ -117,6 +117,11 @@ export const disciplines = [
 export const work = [
   {
     name: 'SPECTRA Remediate',
+    question: 'Why did two fixes stop at review?',
+    steps: ['Finding', 'Patch', 'Recheck', 'Review'],
+    decision: 'Two queries had an uncertain SQL dialect. Rewriting them could change their meaning, so the tool left both for a developer. The example pull request shows what the reviewer sees.',
+    evidence: 'https://github.com/Jayesh049/spectra-demo/pull/1',
+    evidenceLabel: 'Inspect the example pull request',
     year: '2026',
     kind: 'AppSec remediation agent',
     description:
@@ -129,6 +134,11 @@ export const work = [
   },
   {
     name: 'Soft Wellness',
+    question: 'When does the platform withhold a result?',
+    steps: ['Test set', 'Metrics', 'Policy', 'Decision'],
+    decision: 'Each imaging task has its own evaluation record. The serving policy checks that record before enabling inference. A passing report parser test alone cannot qualify an imaging model.',
+    evidence: 'https://github.com/Jayesh049/soft-wellness/blob/main/data/imaging-test/metrics-summary.json',
+    evidenceLabel: 'Inspect the evaluation results',
     year: '2026',
     kind: 'Educational AI platform · co-built',
     description:
@@ -141,6 +151,11 @@ export const work = [
   },
   {
     name: 'Eat Fit',
+    question: 'What if the buyer closes the tab?',
+    steps: ['Plan', 'Price', 'Payment', 'Reconcile'],
+    decision: 'A payment can finish after the browser disappears. The server can learn the outcome through a webhook or a later status check. A repeated confirmation should leave a single confirmed booking.',
+    evidence: 'https://github.com/Jayesh049/FoodApp_Backend/blob/main/controller/bookingController.js',
+    evidenceLabel: 'Trace the booking controller',
     year: '2023',
     kind: 'Food ordering, end to end',
     description:

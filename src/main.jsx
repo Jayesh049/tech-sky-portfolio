@@ -50,6 +50,7 @@ import './theme/skills-scenes.css';
 // The contact form. Last, so its field styling sits on top of the base .btn
 // and form rules in index.css.
 import './theme/contact-form.css';
+import './theme/project-traces.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

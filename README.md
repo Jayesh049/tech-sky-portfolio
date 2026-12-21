@@ -64,3 +64,11 @@ After changing technology definitions or examples in src/data, run `npm run prep
 The Pages branch is `gh-pages`. Publish the contents of the verified dist directory at that branch's root through a separate release pull request. Preserve the branch history. Check the public homepage, lab fragment links and SHA-256 of Resume.pdf after publishing. To roll back, revert the release merge in a fresh branch and review the resulting diff before merging it into gh-pages.
 
 For another deployment path, change VITE_BASE, the canonical and social URLs, the JSON-LD profile, the sitemap and the resume links. A repository-level robots.txt cannot set policy for the host root.
+
+## Preserving the interactive homepage
+
+The initial bundle runs the introduction, page peel, film and navigation. The sky section requests the WebGL renderer within one viewport of the skills section. Its context stays mounted for return visits. Keep shared helpers such as logo URLs independent of Three.js so a small import cannot pull the renderer into the initial bundle.
+
+- Test the root path with motion enabled. Check intro replay, background playback and the skills scene. Scroll away and back, then check that the canvas frame count advances again.
+- Open the three project questions with the keyboard. Each answer links to a review, evaluation record or controller.
+- Test the section links and resume on a phone. The automated walkthrough also verifies the interface when WebGL is unavailable.

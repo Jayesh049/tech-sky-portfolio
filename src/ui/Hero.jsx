@@ -10,6 +10,7 @@ import { useReducedMotion, useIsSmall, hasWebGL } from '../hooks/useEnvironment.
 import CodePanel from './CodePanel.jsx';
 import CompilePanel from './CompilePanel.jsx';
 import { ExpertisePanel, FinalPanel } from './ExpertisePanel.jsx';
+import ErrorBoundary from './ErrorBoundary.jsx';
 import StormField from './StormField.jsx';
 import { sceneFor } from './scenes/index.js';
 
@@ -79,7 +80,7 @@ function useBuildStep(phase, count, ms) {
 export default function Hero() {
   const reduced = useReducedMotion();
   const small = useIsSmall();
-  const [webgl] = useState(hasWebGL);
+  const [webgl, setWebgl] = useState(false);
 
   const phase = useStore((s) => s.phase);
   const activeId = useStore((s) => s.activeId);
@@ -95,7 +96,24 @@ export default function Hero() {
   const windowRef = useRef(null);
   const pickerRef = useRef(null);
   const progressRef = useRef(null);
-  const [onScreen, setOnScreen] = useState(true);
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    if (!window.IntersectionObserver) {
+      setWebgl(hasWebGL());
+      setOnScreen(true);
+      return;
+    }
+    // Start one viewport ahead. Keep the same context across return visits.
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      setWebgl(hasWebGL());
+    }, { rootMargin: window.innerHeight + 'px 0px' });
+    near.observe(el);
+    return () => near.disconnect();
+  }, []);
   const [warm, setWarm] = useState(false);
   const [flyer, setFlyer] = useState(null);
   const [repeatRun, setRepeatRun] = useState(false);
@@ -125,9 +143,15 @@ export default function Hero() {
   useEffect(() => {
     const el = heroRef.current;
     if (!el || !('IntersectionObserver' in window)) return undefined;
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '120px' });
+    let visible = false;
+    const sync = () => setOnScreen(visible && !document.hidden);
+    document.addEventListener('visibilitychange', sync);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { rootMargin: '120px' });
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
   }, []);
 
   const pointIn = (el) => {
@@ -320,9 +344,11 @@ export default function Hero() {
       <div className="hero-field" aria-hidden="true" />
       <div className="hero-canvas" aria-hidden="true">
         {webgl ? (
-          <Suspense fallback={<div className="sky-flat" />}>
-            <SkyScene light={small} reduced={reduced} active={onScreen} onWarm={() => setWarm(true)} />
-          </Suspense>
+          <ErrorBoundary fallback={<div className="sky-flat" />}>
+            <Suspense fallback={<div className="sky-flat" />}>
+              <SkyScene light={small} reduced={reduced} active={onScreen} onWarm={() => setWarm(true)} />
+            </Suspense>
+          </ErrorBoundary>
         ) : (
           <div className="sky-flat" />
         )}

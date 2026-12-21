@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { atmo } from '../scene/state.js';
-import { logoUrl } from '../scene/ExtrudedLogo.jsx';
+import { logoUrl } from '../data/logoUrl.js';
 import { byId } from '../data/techs.js';
 
 // The simple-icons marks are single-path SVGs with no fill, so they are drawn

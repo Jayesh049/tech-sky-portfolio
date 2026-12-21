@@ -1,6 +1,8 @@
 import { Suspense, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Lightformer, AdaptiveDpr } from '@react-three/drei';
+import { Environment } from '@react-three/drei/core/Environment.js';
+import { Lightformer } from '@react-three/drei/core/Lightformer.js';
+import { AdaptiveDpr } from '@react-three/drei/core/AdaptiveDpr.js';
 import { Vector3 } from 'three';
 
 import SkyDome from './SkyDome.jsx';

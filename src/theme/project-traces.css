@@ -1,0 +1,35 @@
+/* Keep the masthead clear while offering a direct route past the film and sky. */
+.section-jumps {
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap: 0 clamp(12px, 3vw, 48px); padding:14px 16px;
+  background:#101011; border-block:1px solid #383739;
+}
+.section-jumps a, .project-trace a {
+  display:inline-flex; align-items:center; min-height:44px; color:#f6eee4;
+  font: 500 13px/1.5 Manrope, sans-serif; text-decoration:none;
+}
+.section-jumps a:last-child, .project-trace a { color:#ffb08c; }
+.section-jumps a:hover, .project-trace a:hover { text-decoration:underline; text-underline-offset:5px; }
+.project-trace { margin:20px 0; border-block:1px solid #494443; color:#f4ede6; text-align:left; }
+.project-trace summary {
+  cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px 0;
+  font: 600 15px/1.5 Manrope, sans-serif; list-style:none;
+}
+.project-trace summary::-webkit-details-marker { display:none; }
+.project-trace summary::after { content:'+'; margin-left:auto; font:400 24px/1 monospace; color:#ffb08c; }
+.project-trace[open] summary::after { content:'−'; }
+.project-trace ol { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:4px 0 16px; list-style:none; }
+.project-trace li { font: 500 11px/1.65 'Roboto Mono', monospace; color:#ffc0a3; }
+.project-trace li + li::before { content:'→'; margin-right:8px; color:#afa8a4; }
+.project-trace p { color:#dbd6d1; font:400 15px/1.65 Manrope,sans-serif; max-width:56ch; margin:0; }
+.project-trace a { margin:4px 0 10px; }
+.sq :where(a,button,summary,input,textarea):focus-visible { outline:2px solid #ffad87; outline-offset:4px; }
+.sq :where(#about,#work,#experience,#contact,#film) { scroll-margin-top:68px; }
+@media (min-width:768px) and (max-width:999px) {
+  .sq-header .sq-header__nav a:is([href="#work"],[href="#experience"]) { display:none; }
+}
+@media(max-width:480px) {
+  .section-jumps { display:grid; grid-template-columns:repeat(3,1fr); }
+  .section-jumps a { justify-content:center; }
+  .section-jumps a:last-child { grid-column:1/-1; border-top:1px solid #383739; }
+}

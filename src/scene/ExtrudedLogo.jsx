@@ -3,7 +3,7 @@ import { useLoader } from '@react-three/fiber';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { ExtrudeGeometry, Box3, Vector3 } from 'three';
 
-export const logoUrl = (id) => `${import.meta.env.BASE_URL}logos/${id}.svg`;
+import { logoUrl } from '../data/logoUrl.js';
 
 export function preloadLogos(ids) {
   ids.forEach((id) => useLoader.preload(SVGLoader, logoUrl(id)));

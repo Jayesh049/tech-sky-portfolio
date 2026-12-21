@@ -25,10 +25,10 @@ export function hasWebGL() {
   if (typeof window === 'undefined') return false;
   try {
     const c = document.createElement('canvas');
-    return !!(
-      window.WebGLRenderingContext &&
-      (c.getContext('webgl2') || c.getContext('webgl'))
-    );
+    // Modern Three.js needs WebGL 2. Release the probe before creating the scene.
+    const gl = c.getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
   } catch {
     return false;
   }

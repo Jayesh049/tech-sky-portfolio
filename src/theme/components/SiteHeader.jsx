@@ -32,10 +32,12 @@ export default function SiteHeader({ name = "Jayesh Kumar Singh", links = LINKS,
   return (
     <header ref={header} data-solid="false" className="sq-header">
       <div className="sq-header__row" data-reveal>
-        <a className="sq-nav-link sq-header__brand" href={import.meta.env.BASE_URL}>
+        <a className="sq-nav-link sq-header__brand" href="#hero">
           {name}
         </a>
-        <nav aria-label="Profiles" className="sq-header__nav">
+        <nav aria-label="Portfolio and profiles" className="sq-header__nav">
+          <a className="sq-nav-link" href="#work">Projects</a>
+          <a className="sq-nav-link" href="#experience">Experience</a>
           <a className="sq-nav-link" href={links.linkedin}>
             LinkedIn
           </a>

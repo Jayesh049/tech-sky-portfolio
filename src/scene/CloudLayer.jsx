@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Clouds, Cloud } from '@react-three/drei';
+import { Clouds, Cloud } from '@react-three/drei/core/Cloud.js';
 import { Color, MeshLambertMaterial } from 'three';
 import { sky, atmo, CLOUD_RAMP } from './state.js';
 
