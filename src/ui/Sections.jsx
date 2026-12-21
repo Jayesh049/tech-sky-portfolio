@@ -216,7 +216,12 @@ export function Work() {
                   <summary>{p.question}</summary>
                   <ol>{p.steps.map(step => <li key={step}>{step}</li>)}</ol>
                   <p>{p.decision}</p>
-                  <a href={p.evidence} target="_blank" rel="noreferrer">{p.evidenceLabel} ↗</a>
+                  <a href={p.evidence} target="_blank" rel="noreferrer">
+                    {p.evidenceLabel}
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <path d="M3 13 13 3M4 3h9v9" />
+                    </svg>
+                  </a>
                 </details>
                 <div className="proj-links">
                   <a className="btn btn-small" href={p.live} target="_blank" rel="noreferrer">
