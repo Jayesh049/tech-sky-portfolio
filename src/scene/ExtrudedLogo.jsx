@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useLoader } from '@react-three/fiber';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { ExtrudeGeometry, Box3, Vector3 } from 'three';
@@ -33,6 +33,8 @@ function useLogoGeometry(tech) {
 export default function ExtrudedLogo({ tech, matRef }) {
   const geometry = useLogoGeometry(tech);
   const m = tech.material;
+  // This resource is created here and passed as a prop, outside the scene tree.
+  useEffect(() => () => geometry.dispose(), [geometry]);
 
   return (
     // SVG space is Y-down. A half turn on X flips it without inverting the
