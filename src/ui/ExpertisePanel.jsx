@@ -24,7 +24,7 @@ const Tick = () => (
 // EXPERTISE: what the storm cleared to. Technology, what it is for, what I do
 // with it, and where I have actually used it. Projects stay in their own
 // section; this panel only links to it.
-export function ExpertisePanel({ tech, story, count, total, isLast, onNext, onReplay }) {
+export function ExpertisePanel({ tech, story, count, total, isLast, onNext, onReplay, replayLabel }) {
   const headRef = useRef(null);
   useEffect(() => {
     // Keyboard users land on the heading; the page does not scroll for it.
@@ -65,7 +65,7 @@ export function ExpertisePanel({ tech, story, count, total, isLast, onNext, onRe
             {isLast ? 'See the full stack' : 'Explore another technology'} <Arrow />
           </button>
           <button type="button" className="btn btn-ghost xp-btn" onClick={onReplay}>
-            <Replay /> Replay
+            <Replay /> {replayLabel}
           </button>
           {/* RETIRED. The panel already offers the two things a visitor wants
               here -- the next technology, or this one again -- and a third

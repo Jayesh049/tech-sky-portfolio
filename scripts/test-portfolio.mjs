@@ -82,9 +82,23 @@ try {
     }, anchor);
     if (anchor === 'stack') {
       assert.equal(await lab.locator('.chip[data-id]').count(), 20);
-      await lab.locator('.chip[data-id="react"]').tap();
-      await lab.locator('.xp-actions button').first().click({ timeout: 30000 });
-      console.log('Technology walkthrough works without WebGL');
+      const chips = lab.locator('.chip[data-id]');
+      for (let i = 0; i < 20; i++) {
+        await chips.nth(i).tap();
+        await lab.locator('.xp-evidence').waitFor({ timeout: 3000 });
+        assert.equal(await lab.locator('.chip[data-landed=true]').count(), i + 1);
+        if (i === 0) {
+          await lab.getByRole('button', { name: 'Play animation', exact: true }).click();
+          await lab.locator('.sky-hero[data-running=true]').waitFor();
+          await lab.getByRole('button', { name: 'Skip to the result', exact: true }).click();
+          await lab.locator('.xp-evidence').waitFor();
+          assert.equal(await lab.locator('.chip[data-landed=true]').count(), 1);
+        }
+        await lab.locator('.xp-actions button').first().click();
+      }
+      await lab.locator('.xp-final button').click();
+      assert.equal(await lab.locator('.chip[data-landed=true]').count(), 0);
+      console.log('All 20 technology cards, animation opt-in, skip and restart OK without WebGL');
     }
     if (anchor === 'film') {
       const next = lab.locator('.fs-step--next');

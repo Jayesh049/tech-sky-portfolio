@@ -44,7 +44,7 @@ npm run preview
 
 In PowerShell, set `$env:VITE_BASE = "/tech-sky-portfolio/"` before the build, test and preview commands. Use the path printed by Vite. If Chromium is already installed, set `CHROME_PATH` to its executable for the test.
 
-The test starts a local preview. It checks navigation, keyboard controls, horizontal overflow at ten widths, local images, structured data and the downloaded PDF. It opens the lab on a touch viewport without WebGL, replays the review deck and intercepts form requests for both rejection and acceptance. It does not test inbox delivery or third-party service uptime. The original experimental probes in scripts target earlier designs.
+The test starts a local preview. It checks navigation, keyboard controls, horizontal overflow at ten widths, local images, structured data and the downloaded PDF. It checks all 20 lab cards on a touch viewport without WebGL, exercises the reduced-motion animation opt-in and reset, replays the review deck and intercepts form requests for both rejection and acceptance. It does not test inbox delivery or third-party service uptime. The original experimental probes in scripts target earlier designs.
 
 ## Edit
 

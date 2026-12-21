@@ -82,6 +82,8 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
     const hero = heroRef.current;
     const canvas = canvasRef.current;
     if (!hero || !canvas) return undefined;
+    // Limit per-frame style invalidation to the two decorative surfaces.
+    const lightLayers = hero.querySelectorAll('.hero-scrim, .sky-haze');
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
@@ -196,7 +198,7 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
       const gy = wr && wr.height ? wr.top + wr.height / 2 - hr.top : ay;
 
       if (Math.abs(w - lastWhite) > 0.002) {
-        hero.style.setProperty('--white', w.toFixed(3));
+        for (const layer of lightLayers) layer.style.setProperty('--white', w.toFixed(3));
         lastWhite = w;
       }
 

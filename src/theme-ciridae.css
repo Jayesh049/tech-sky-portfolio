@@ -679,8 +679,8 @@ body {
 .picker {
   position: relative;
 }
-.picker::after {
-  content: '';
+.picker-progress {
+  pointer-events: none;
   position: absolute;
   left: 0;
   right: 0;
