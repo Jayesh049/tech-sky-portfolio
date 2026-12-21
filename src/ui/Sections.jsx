@@ -3,7 +3,7 @@ import { techs } from '../data/techs.js';
 import { profile, disciplines, skillsHead, work, experience } from '../data/profile.js';
 import { formReady } from '../data/contact.js';
 import ContactForm from './ContactForm.jsx';
-import { logoUrl } from '../scene/ExtrudedLogo.jsx';
+import { logoUrl } from '../data/logoUrl.js';
 import { useStore } from '../store.js';
 import CodePanel from './CodePanel.jsx';
 import TypedLine from './TypedLine.jsx';
@@ -212,6 +212,17 @@ export function Work() {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
+                <details className="project-trace">
+                  <summary>{p.question}</summary>
+                  <ol>{p.steps.map(step => <li key={step}>{step}</li>)}</ol>
+                  <p>{p.decision}</p>
+                  <a href={p.evidence} target="_blank" rel="noreferrer">
+                    {p.evidenceLabel}
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+                      <path d="M3 13 13 3M4 3h9v9" />
+                    </svg>
+                  </a>
+                </details>
                 <div className="proj-links">
                   <a className="btn btn-small" href={p.live} target="_blank" rel="noreferrer">
                     {p.liveLabel || 'Open demo'}
@@ -222,7 +233,7 @@ export function Work() {
                     </a>
                   ) : null}
                   {p.code ? (
-                    <a className="linkish" href={p.code} target="_blank" rel="noreferrer">
+                    <a className="linkish" aria-label={`Read the source for ${p.name}`} href={p.code} target="_blank" rel="noreferrer">
                       Read the source
                     </a>
                   ) : (

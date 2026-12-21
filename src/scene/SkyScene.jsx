@@ -1,6 +1,8 @@
 import { Suspense, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Lightformer, AdaptiveDpr } from '@react-three/drei';
+import { Environment } from '@react-three/drei/core/Environment.js';
+import { Lightformer } from '@react-three/drei/core/Lightformer.js';
+import { AdaptiveDpr } from '@react-three/drei/core/AdaptiveDpr.js';
 import { Vector3 } from 'three';
 
 import SkyDome from './SkyDome.jsx';
@@ -19,10 +21,14 @@ function Rig() {
   // Lerped, never applied raw: the scroll driver can jump `view.parallax` by a
   // large step on a fling, and assigning that straight to the camera snaps.
   const p = useRef(0);
+  const orbitTime = useRef(0);
 
   useFrame((state, delta) => {
     p.current += (view.parallax - p.current) * Math.min(1, delta * 6);
-    const t = state.clock.elapsedTime;
+    // The R3F clock starts over when the offscreen scene resumes.
+    // Preserve the orbit phase across a pause instead of snapping to zero.
+    orbitTime.current += Math.min(delta, 0.25);
+    const t = orbitTime.current;
     // a slow ±3° drift that damps out while a sequence is running
     const a = Math.sin(t * 0.11) * (3 * Math.PI) / 180 * cam.orbit;
     // Pitched up past the half-FOV so the flat sub-horizon band never enters
@@ -89,8 +95,9 @@ function Warmup({ frames = 10, onWarm }) {
   useFrame((state) => {
     n.current += 1;
     if (n.current === frames) onWarm();
-    const t = state.clock.elapsedTime;
-    if (t - published.current > 0.25) {
+    // Publish on a monotonic clock even when R3F restarts its own clock.
+    const t = performance.now();
+    if (t - published.current > 250) {
       published.current = t;
       // closest(), not parentElement: R3F wraps the canvas in its own div, so
       // the parent is an internal node the page never names.

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { atmo } from '../scene/state.js';
-import { logoUrl } from '../scene/ExtrudedLogo.jsx';
+import { logoUrl } from '../data/logoUrl.js';
 import { byId } from '../data/techs.js';
 
 // The simple-icons marks are single-path SVGs with no fill, so they are drawn
@@ -94,8 +94,10 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
       dpr = Math.min(1.5, window.devicePixelRatio || 1);
       W = hero.clientWidth;
       H = hero.clientHeight;
-      canvas.width = Math.max(1, Math.round(W * dpr));
-      canvas.height = Math.max(1, Math.round(H * dpr));
+      const width = Math.max(1, Math.round(W * dpr));
+      const height = Math.max(1, Math.round(H * dpr));
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
     };
     resize();
     const ro = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;

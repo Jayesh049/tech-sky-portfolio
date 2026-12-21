@@ -9,9 +9,9 @@ export default defineConfig({
     rollupOptions: {
       input: ['index.html', 'overview.html', 'lab.html'],
       output: {
-        manualChunks: {
-          three: ['three'],
-          r3f: ['@react-three/fiber', '@react-three/drei'],
+        onlyExplicitManualChunks: true,
+        manualChunks(id) {
+          if (id.includes('/node_modules/three/')) return 'three';
         },
       },
     },

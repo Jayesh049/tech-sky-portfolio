@@ -78,6 +78,11 @@ export default function App() {
           <Hero />
         </ErrorBoundary>
         */}
+        <nav className="section-jumps" aria-label="Explore portfolio">
+          <a href="#about">About</a><a href="#stack">3D skills</a><a href="#work">Projects</a>
+          <a href="#film">Film</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+          <a href={import.meta.env.BASE_URL + 'Resume.pdf'} download>Résumé ↓</a>
+        </nav>
         <About />
         {/* <Stack /> replaced by the 3D sky hero, which carries the tech skills */}
         <div id="stack">

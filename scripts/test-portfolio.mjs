@@ -78,6 +78,35 @@ try {
   await lab.locator('.hero-canvas').waitFor({ state: 'attached' });
   assert.equal(await lab.locator('a[href$="overview.html"]').count(), 1);
   console.log('Interactive portfolio is the homepage');
+  assert.equal(await lab.locator('.chip[data-id]').count(), 20);
+  assert.equal(await lab.locator('#hero video').count(), 1);
+  assert.equal(await lab.locator('script[src*="/three-"],script[src*="/SkyScene-"]').count(), 0);
+  const jumps = lab.locator('.section-jumps a[href^="#"]');
+  assert.equal(await jumps.count(), 6);
+  for (const link of await jumps.all()) {
+    assert.equal(await lab.locator(await link.getAttribute('href')).count(), 1);
+  }
+  const traces = lab.locator('.project-trace');
+  assert.equal(await traces.count(), 3);
+  for (const card of await traces.all()) {
+    const summary = card.locator('summary');
+    await summary.focus();
+    await summary.press('Enter');
+    assert.ok(await card.evaluate(el => el.open));
+    assert.equal(await card.locator('li').count(), 4);
+    assert.match(await card.locator('a').getAttribute('href'), /^https:\/\/github\.com\/Jayesh049\//);
+    await summary.press('Space');
+    assert.ok(await card.evaluate(el => !el.open));
+  }
+  for (const width of [320,375,390,430,768,900,1024,1366,1440,1920,2560]) {
+    await lab.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+    assert.ok(await lab.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Interactive overflow at ' + width);
+    assert.ok(await lab.locator('.sq-header__row').evaluate(el =>
+      [...el.querySelectorAll('a')].every(a => a.getBoundingClientRect().right <= innerWidth+1)
+    ), 'Header clipped at ' + width);
+  }
+  await lab.setViewportSize({ width: 390, height: 844 });
+  console.log('Interactive layout, section links and keyboard walkthroughs OK');
   for (const anchor of ['stack', 'film', 'contact']) {
     await lab.goto('about:blank');
     await lab.goto(new URL('#' + anchor, url).href);
