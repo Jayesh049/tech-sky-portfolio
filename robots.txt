@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jayesh049.github.io/tech-sky-portfolio/sitemap.xml
