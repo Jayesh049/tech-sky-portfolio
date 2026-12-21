@@ -94,6 +94,7 @@ export default function Hero() {
   const stageRef = useRef(null);
   const windowRef = useRef(null);
   const pickerRef = useRef(null);
+  const progressRef = useRef(null);
   const [onScreen, setOnScreen] = useState(true);
   const [warm, setWarm] = useState(false);
   const [flyer, setFlyer] = useState(null);
@@ -138,7 +139,7 @@ export default function Hero() {
   };
 
   const run = useCallback(
-    (id, chipEl) => {
+    (id, chipEl, playDemo = false) => {
       const s = useStore.getState();
       if (!s.start(id)) return;
       const tech = byId[id];
@@ -167,6 +168,15 @@ export default function Hero() {
 
       tl.current?.kill();
       resetLogo();
+      // Respect a motion preference even when the visitor explores all twenty
+      // cards. Keep the animated walkthrough available on explicit request.
+      if (reduced && !playDemo) {
+        tl.current = null;
+        setStormNow();
+        s.finish();
+        s.setSky('storm');
+        return;
+      }
       tl.current = buildSequence({
         repeat,
         fromClear,
@@ -176,13 +186,13 @@ export default function Hero() {
         // One custom-property write per frame and zero React renders: the
         // hairline under the picker tracks the whole sequence.
         onUpdate: () => {
-          pickerRef.current?.style.setProperty('--run', tl.current?.progress() ?? 0);
+          progressRef.current?.style.setProperty('--run', tl.current?.progress() ?? 0);
         },
         onComplete: () => {
           useStore.getState().finish();
           resetLogo();
           atmo.white = 1;
-          pickerRef.current?.style.setProperty('--run', 0);
+          progressRef.current?.style.setProperty('--run', 0);
           // The white sky is the burst's moment, not a resting state. It lands
           // fully white on the beat the expertise panel appears, then settles
           // back to the storm over the next couple of seconds while the panel
@@ -244,10 +254,15 @@ export default function Hero() {
   // flips back to light halfway, when the sky is dark enough to carry it.
   const stormReturn = () => {
     gsap.killTweensOf(atmo, 'white');
+    if (reduced) {
+      setStormNow();
+      useStore.getState().setSky('storm');
+      return;
+    }
     let flipped = false;
     gsap.to(atmo, {
       white: 0,
-      duration: reduced ? 0.6 : 2.6,
+      duration: 2.6,
       ease: 'sine.inOut',
       onUpdate: () => {
         if (!flipped && atmo.white < 0.5) {
@@ -261,6 +276,7 @@ export default function Hero() {
 
   const restart = () => {
     useStore.getState().restart();
+    requestAnimationFrame(() => pickerRef.current?.querySelector('.chip')?.focus());
     stormReturn();
   };
 
@@ -270,8 +286,13 @@ export default function Hero() {
     // The last technology ends on the summary, still under white clouds.
     // Every other exit goes back to the storm for the next build.
     if (useStore.getState().phase !== 'FINAL_STATE') stormReturn();
-    // Back to the selector, on the chip just built.
-    requestAnimationFrame(() => pickerRef.current?.querySelector(`[data-id="${id}"]`)?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => {
+      if (useStore.getState().phase === 'FINAL_STATE') {
+        stageRef.current?.querySelector('.xp-final a')?.focus();
+      } else {
+        pickerRef.current?.querySelector(`[data-id="${id}"]`)?.focus();
+      }
+    });
   };
 
   const [h1a, h1b] = headline(profile.heroLine);
@@ -347,8 +368,9 @@ export default function Hero() {
 
         <div className="hero-console" data-reveal>
           <div className="picker" ref={pickerRef}>
+            <span ref={progressRef} className="picker-progress" aria-hidden="true" />
             <div className="picker-head">
-              <span className="picker-title">{done ? 'The whole stack is built' : 'Pick one. Watch it compile.'}</span>
+              <span className="picker-title">{done ? 'The whole stack is built' : reduced ? 'Choose a technology' : 'Pick one. Watch it compile.'}</span>
               <span className="picker-count">
                 {landed.length}/{techs.length}
               </span>
@@ -496,7 +518,8 @@ export default function Hero() {
               total={techs.length}
               isLast={done}
               onNext={next}
-              onReplay={() => run(active.id, pickerRef.current?.querySelector(`[data-id="${active.id}"]`))}
+              replayLabel={reduced ? 'Play animation' : 'Replay'}
+              onReplay={() => run(active.id, pickerRef.current?.querySelector(`[data-id="${active.id}"]`), true)}
             />
           </div>
         )}
