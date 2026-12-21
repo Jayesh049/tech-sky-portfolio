@@ -15,7 +15,7 @@ export default function McpScene({ step, alive, status }) {
   const n = useTick(alive, 800);
   const upto = alive ? 1 + (n % LOG.length) : step > 5 ? 2 : 0;
   return (
-    <SceneFrame title="clinical-edu tools" status={status} alive={alive} className="art-mcp">
+    <SceneFrame title="MCP example" status={status} alive={alive} className="art-mcp">
       <div className="mcp-grid">
         <div className="mcp-server" data-on={on(step, 0)}>
           <span className="rag-k">MCP server</span>
@@ -23,13 +23,12 @@ export default function McpScene({ step, alive, status }) {
             <li data-on={on(step, 1)}>search_textbooks</li>
             <li data-on={on(step, 2)}>make_quiz</li>
             <li className="mcp-more" data-on={on(step, 2)}>
-              + 34 more tools
+              Illustrative tools
             </li>
           </ul>
           <div className="mcp-tx">
             <span data-on={on(step, 3)}>stdio</span>
             <span data-on={on(step, 4)}>Streamable HTTP</span>
-            <span data-on={on(step, 4)}>REST</span>
           </div>
         </div>
         <ol className="mcp-log" data-on={on(step, 5)}>

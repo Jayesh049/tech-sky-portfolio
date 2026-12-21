@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { CanvasTexture, AdditiveBlending, Vector3 } from 'three';
 import ExtrudedLogo from './ExtrudedLogo.jsx';
@@ -37,6 +37,8 @@ export default function LogoStage() {
   const glowRef = useRef(null);
   const glowMat = useRef(null);
   const glow = useGlowTexture();
+  // This resource is created here and passed as a prop, outside the scene tree.
+  useEffect(() => () => glow.dispose(), [glow]);
   const tech = activeId ? byId[activeId] : null;
 
   useFrame((state, delta) => {
