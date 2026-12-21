@@ -72,3 +72,11 @@ The initial bundle runs the introduction, page peel, film and navigation. The sk
 - Test the root path with motion enabled. Check intro replay, background playback and the skills scene. Scroll away and back, then check that the canvas frame count advances again.
 - Open the three project questions with the keyboard. Each answer links to a review, evaluation record or controller.
 - Test the section links and resume on a phone. The automated walkthrough also verifies the interface when WebGL is unavailable.
+
+### Continuous WebGL playback
+
+Run `npm run build` followed by `npm run test:playback` with the same VITE_BASE value for both commands. Install Playwright Chromium first as described above. Allow about seven minutes for the real-time run.
+
+The test uses a single Chromium page at 390 × 780 and a software WebGL2 context. It visits all 20 technology choices in reverse order. For each one it waits for every stage from selection through expertise, checks the frame counter and displayed canvas bounds, then advances. It also checks the final summary and reset, and fails on navigation, context loss, buffer resizing or console errors. No animation is skipped or sped up.
+
+The mobile stage varies in height as panels open and close. The WebGL and particle buffers stay sized to the viewport. The projection and 2D transforms use the current display dimensions so the two layers stay aligned. Actual viewport changes can still resize the buffers.

@@ -89,19 +89,24 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
 
     let W = 0;
     let H = 0;
-    let dpr = 1;
+    let scaleX = 1;
+    let scaleY = 1;
     const resize = () => {
-      dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       W = hero.clientWidth;
       H = hero.clientHeight;
       const width = Math.max(1, Math.round(W * dpr));
-      const height = Math.max(1, Math.round(H * dpr));
+      // The CSS box tracks the stage. Only a viewport resize needs new pixels.
+      const height = Math.max(1, Math.round(window.innerHeight * dpr));
+      scaleX = width / Math.max(1, W);
+      scaleY = height / Math.max(1, H);
       if (canvas.width !== width) canvas.width = width;
       if (canvas.height !== height) canvas.height = height;
     };
     resize();
     const ro = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;
     ro?.observe(hero);
+    window.addEventListener("resize", resize);
 
     let dust = makeDust(live.current.small ? 34 : 70, W, H);
     let sparks = [];
@@ -207,7 +212,7 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
       const hv = atmo.hover;
       hv.a += ((hv.target ?? 0) - hv.a) * Math.min(1, dt * 6);
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(scaleX, 0, 0, scaleY, 0, 0);
       ctx.clearRect(0, 0, W, H);
       // Additive light on the dark sky; ordinary ink on the white one, where
       // adding light to near-white would show nothing.
@@ -464,6 +469,7 @@ export default function StormField({ heroRef, anchorRef, windowRef, tech, reduce
     return () => {
       cancelAnimationFrame(raf);
       ro?.disconnect();
+      window.removeEventListener("resize", resize);
       dust = [];
     };
   }, [onScreen, heroRef, anchorRef, windowRef]);

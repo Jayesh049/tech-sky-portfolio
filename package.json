@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "images": "node scripts/images.mjs",
     "test:site": "node scripts/test-portfolio.mjs",
+    "test:playback": "node scripts/test-playback.mjs",
     "test:lab:legacy": "node scripts/selftest.mjs"
   },
   "dependencies": {
