@@ -57,13 +57,13 @@
         <div>
           <p class="eyebrow">01 &nbsp; / &nbsp; Developer tools</p>
           <h3>SPECTRA Remediate</h3>
-          <p>I built a tool that checks proposed security fixes before they reach a reviewer. In my seeded benchmark, 12 of 14 eligible patches passed static checks. Two were held back.</p>
+          <p>I built a tool that checks proposed security fixes before they reach a reviewer. In my seeded benchmark, 12 of 14 eligible findings led to fixes that passed static checks.</p>
           <p class="stack">TypeScript · Fastify · Next.js · PostgreSQL</p>
           <div class="links"><a href="https://github.com/Jayesh049/spectra-remediate">Source code</a><a href="https://github.com/Jayesh049/spectra-demo/pull/1">Example PR</a><a href="https://spectra-remediate-site.onrender.com/">Live demo</a><a href="https://youtu.be/y8e8Ws2NfEU">Video</a></div>
           <details>
             <summary>How the patch review works</summary>
             <ol class="flow"><li>Finding</li><li>Patch</li><li>Recheck</li><li>Review</li></ol>
-            <p>SPECTRA detected all 21 findings in my test fixtures. Seven lacked a matching repair strategy. For the remaining 14, the system proposed a change and repeated the check.</p>
+            <p>SPECTRA detected all 21 findings in my test fixtures. Seven lacked a matching repair strategy. Of the 14 remaining findings, 12 fixes passed static checks. SPECTRA declined two rewrites because it could not identify the SQL dialect.</p>
             <p>What if the patch only adds a comment? The check rejected all 14 of those controls. A developer still needs to review behavior and run the project tests. This small benchmark cannot predict performance on another team's code.</p>
           </details>
         </div>
