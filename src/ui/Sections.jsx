@@ -184,7 +184,7 @@ export function Work() {
     <section className="sec sec-work" id="work">
       <div className="wrap">
         <TypedLine text={'git log --author="jayesh" --oneline'} />
-        <h2 className="h2 h2-wide">Things I built end to end.</h2>
+        <h2 className="h2 h2-wide">Selected projects.</h2>
 
         <div className="work-list">
           {work.map((p, i) => (
@@ -214,7 +214,7 @@ export function Work() {
                 </ul>
                 <div className="proj-links">
                   <a className="btn btn-small" href={p.live} target="_blank" rel="noreferrer">
-                    Open it
+                    {p.liveLabel || 'Open demo'}
                   </a>
                   {p.video ? (
                     <a className="linkish" href={p.video} target="_blank" rel="noreferrer">
@@ -243,7 +243,7 @@ export function Experience() {
     <section className="sec sec-exp" id="experience">
       <div className="wrap">
         <TypedLine text={'SELECT * FROM roles ORDER BY started DESC;'} />
-        <h2 className="h2 h2-wide">Where the years went.</h2>
+        <h2 className="h2 h2-wide">Professional experience.</h2>
 
         <ol className="timeline">
           {experience.map((e) => (
@@ -286,8 +286,7 @@ export function Contact() {
         <TypedLine text={"await fetch('/hire', { method: 'POST' })"} />
         <h2 className="h2 h2-big">Got something that needs building?</h2>
         <p className="lede">
-          Tell me what it is and what is going wrong with it. I answer every email,
-          usually the same day.
+          Tell me about the role, your team and the problems you are working on.
         </p>
 
         {/* Three states, in order of preference:

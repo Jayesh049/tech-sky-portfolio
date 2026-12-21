@@ -1,23 +1,21 @@
-// Content taken from jayesh049.github.io/portfolio and the resume behind it.
+// Interactive lab copy. Keep in sync with index.html and the two-page resume.
 export const profile = {
   name: 'Jayesh Kumar Singh',
   first: 'Jayesh',
-  role: 'Applied AI Engineer',
+  role: 'Full-Stack AI Engineer',
   available: 'Open to new roles',
-  heroLine: 'One developer, the whole problem.',
-  heroSub:
-    'I write the code, read the numbers behind it, work the ticket queue and take the client call while the thing is still broken. System design, OOP and data structures underneath, so what ships is structured instead of stitched together.',
-  aboutHead: 'Breadth is only worth anything when the fundamentals hold.',
+  heroLine: 'Explore the stack.',
+  heroSub: 'Pick a technology to follow a simulated build, from code to a working example.',
+  aboutHead: 'From access requests to code review.',
   about: [
-    'Most days I am somewhere between a feature branch and a support ticket. Enterprise inspection workflows, approval chains, and the database underneath them. Angular and Node on one screen, Oracle and MySQL on the other. I read the query plan before I blame the network, and I get on the call with the client myself rather than waiting for a summary of it.',
-    'The fundamentals are the part I will not skip. System design before the first file. Objects that model the actual domain instead of the first noun in the spec. Data structures picked for how the data behaves, not for whatever was closest to hand. That is what keeps a codebase readable in month nine, when the person reading it is someone else.',
-    'I build with AI models too, and I am direct about how. Vibe coding is quick when the problem is shaped well enough for it. I write prompts the way I write functions: a clear contract, a known input, a checked output. It stays quick because I can tell when the model is wrong.',
+    'I build data-backed features for enterprise teams. At EESL I work on access approvals, document search and employee offboarding. My work spans the Angular screens, .NET APIs and SQL queries behind them.',
+    'On SPECTRA Remediate I test whether a proposed patch actually changes the result of a static check. On Soft Wellness our team has to decide when the evidence is too weak to make an imaging task available.',
   ],
   facts: [
-    { k: '3.5 yrs', v: 'shipping production software' },
+    { k: '3+ yrs', v: 'shipping production software' },
     { k: '8.6', v: 'CGPA, B.Tech Information Technology' },
-    { k: '100+', v: 'audit findings driven to closure' },
-    { k: '5', v: 'teams, from startup to enterprise' },
+    { k: '3', v: 'featured projects' },
+    { k: '20', v: 'interactive technology demos' },
   ],
   cta: {
     label: 'Start a conversation',
@@ -27,7 +25,7 @@ export const profile = {
     { label: 'Email', short: 'jayesh.singh431@gmail.com', href: 'mailto:jayesh.singh431@gmail.com' },
     { label: 'LinkedIn', short: 'in/singhkjayesh', href: 'https://www.linkedin.com/in/singhkjayesh/' },
     { label: 'GitHub', short: 'Jayesh049', href: 'https://github.com/Jayesh049' },
-    { label: 'Resume', short: 'PDF, one page', href: 'Resume.pdf' },
+    { label: 'Resume', short: 'PDF, two pages', href: 'Resume.pdf' },
   ],
 };
 
@@ -93,13 +91,13 @@ export const disciplines = [
   {
     title: 'Tickets and clients',
     more: { label: 'See the roles', href: '#experience' },
-    line: 'The part most developers hand to someone else.',
+    line: 'Follow a report from triage through verification.',
     skills: [
       'Live triage and root cause',
       'Client calls during the incident',
       'SLA timers and approval routing',
       'Audit trails and verify or reject flows',
-      '100+ audit findings driven to closure',
+      'Compliance review dashboards',
     ],
   },
   {
@@ -122,8 +120,8 @@ export const work = [
     year: '2026',
     kind: 'AppSec remediation agent',
     description:
-      'Finds security bugs, writes one small fix per bug and keeps it only if a re-scan shows the bug is gone. A GitHub App opens the pull request after a person approves it, and it never merges on its own. On its labelled benchmark it found 21 of 21 seeded bugs, verified 12 of 14 fixes and rejected 14 of 14 fake fixes; its demo pull request passed CI and was merged. Multi-tenant console on a Fastify API, Next.js and PostgreSQL with row-level security.',
-    stack: ['TypeScript', 'Next.js', 'Fastify', 'PostgreSQL', 'GitHub App', 'Docker'],
+      'I built a review workflow for proposed security fixes. SPECTRA detected all 21 findings in my seeded benchmark. Of 14 eligible patches, 12 passed static checks. The checks rejected all 14 comment-only controls. These results apply only to my project fixtures.',
+    stack: ['TypeScript', 'Next.js', 'Fastify', 'PostgreSQL', 'GitHub App'],
     image: 'work/spectra.webp',
     code: 'https://github.com/Jayesh049/spectra-remediate',
     live: 'https://spectra-remediate-site.onrender.com/',
@@ -132,22 +130,21 @@ export const work = [
   {
     name: 'Soft Wellness',
     year: '2026',
-    kind: 'Healthcare platform on an MCP server',
+    kind: 'Educational AI platform · co-built',
     description:
-      'A TypeScript Model Context Protocol server with 17 tools over Streamable HTTP and stdio, API-key protected, with FHIR patient context in each call. A red-flag screen answers emergencies before any model is called, and an imaging model answers only after it passes a held-out test (5 of 12 pass, AUROC 0.88 to 0.98). Started at the Agents Assemble hackathon. Sample data only, for education, not diagnosis.',
+      'I co-built a learning tool with cited retrieval, report tests and an MCP server. Seven of twelve imaging tasks are withheld in the evaluation summary and two of the five available tasks have caveats. Use fictional data only. No clinical validation.',
     stack: ['TypeScript', 'MCP', 'Next.js', 'RAG', 'PostgreSQL', 'Python'],
     image: 'work/soft-wellness.webp',
-    // The repository is private until its public release; the card hides the
-    // source link while this is empty.
-    code: '',
-    live: 'https://mcp-server-amber-two.vercel.app/',
+    code: 'https://github.com/Jayesh049/soft-wellness',
+    live: 'https://github.com/Jayesh049/soft-wellness/tree/5b2a2c2490bf5920d4c8f099c904f33e6e58e604#try-the-mcp-server',
+    liveLabel: 'Local demo',
   },
   {
     name: 'Eat Fit',
     year: '2023',
     kind: 'Food ordering, end to end',
     description:
-      'Sign up, browse and buy meal plans, leave and edit reviews, manage a profile. The full loop, including the parts people skip in a portfolio project: auth, payment and transactional email.',
+      'The browser displays an estimate. The API calculates prices from stored plans and reconciles payments when confirmation arrives later.',
     stack: ['React', 'MongoDB', 'Express', 'Node'],
     image: 'work/eatfit.webp',
     code: 'https://github.com/Jayesh049/FoodApp_Frontend',
@@ -157,34 +154,34 @@ export const work = [
 
 export const experience = [
   {
-    title: 'Consultant – IT (Full-Stack AI Engineer)',
+    title: 'Consultant – IT',
     company: 'Utility Powertech Ltd (UPL) · Client: EESL, Govt. of India PSU',
-    date: 'Aug 2026 to now',
+    date: 'Sep 2026 to present',
     current: true,
     points: [
       'Integrate OpenAI and Claude APIs into .NET (C#) services for a client-facing feature, owning prompt design, testing and iteration until the output is production-ready.',
-      'Built an LLM assistant into the .NET backend that cuts the manual review needed before output reaches users.',
+      'Added summary previews to the document assistant for reviewers.',
       'Build Angular screens on .NET REST APIs and React components for the product AI-assisted features, working directly with product and design.',
     ],
   },
   {
-    title: 'Consultant – IT (Full-Stack Engineer, Contract)',
+    title: 'Consultant – IT (contract)',
     company: 'GA Digital Web Word Pvt. Ltd. · Client: EESL',
-    date: 'Apr 2026 to Jul 2026',
+    date: 'Apr 2026 to Aug 2026',
     points: [
-      'Built a RAG layer over EESL internal documents (embeddings and vector search) behind REST APIs, tuning chunking against measured retrieval hit rates, so repeat support questions are answered from the documents.',
-      'Shipped an LLM document-search and summary assistant with role-based access, reducing manual document review.',
-      'Delivered 3 production modules on Node.js, .NET (C#) and React/Angular with JWT-secured REST APIs, deployed with AWS, Docker and GitHub Actions.',
+      'Combined embeddings and vector search with role-based access and summary checks.',
+      'Connected document search to the enterprise portal through REST APIs.',
+      'Built approval workflows with authenticated APIs and role-based access.',
     ],
   },
   {
-    title: 'Consultant – IT (Full-Stack Engineer)',
+    title: 'Consultant – IT',
     company: 'SISL Infotech Pvt. Ltd.',
     date: 'Feb 2025 to Mar 2026',
     points: [
       'Built Dockerised email-notification microservices with retries, health checks and structured logging, so notifications arrive reliably.',
-      'Added LLM summaries of compliance findings to the email pipeline, reducing manual review.',
-      'Resolved 100+ findings across 15+ site audits with React/Angular dashboards over Node.js and .NET APIs; Azure AD role-based access on 4 modules.',
+      'Added LLM summaries of compliance findings to the email pipeline for review.',
+      'Resolved compliance findings and added role-based access to enterprise dashboards.',
     ],
   },
   {
@@ -271,7 +268,7 @@ export const film = {
       note: 'line 2 · bound parameter, tests green',
       say: 'Fix the cause. A bound parameter, not an escaped string, and the tests go green.',
       hi: 'bound parameter',
-      tip: 'Change the shape of the query, not the input. Escaping closes one path; a parameter closes all of them.',
+      tip: 'Change the shape of the query, not the input. Bind values separately from the query text.',
       alt: 'auth.py with line 2 replaced: the query carries a placeholder and the username travels as a parameter.',
     },
     {
@@ -291,105 +288,6 @@ export const film = {
   notes: [
     { k: '4', v: 'steps, same order, every bug' },
     { k: '1', v: 'root cause named before the first edit' },
-    { k: '0', v: 'symptom patches left in the codebase' },
+    { k: '1', v: 'parameter bound in this example' },
   ],
 };
-
-// PREVIOUS: the SPECTRA six-stage player.
-// WHERE THE FOOTAGE WENT: every film asset moved to media-retired/film/ at the
-// repo root. Nothing under public/ is optional -- Vite copies it verbatim into
-// dist -- and these six files were 42 MB of a 47 MB build with not one live
-// reference between them. Moved, not deleted: copy them back into public/film/
-// and uncomment the block below to restore either player.
-// export const film = {
-//   video: 'film/spectra-film.mp4',
-//   poster: 'film/spectra-poster.jpg',
-//   duration: 33,
-//   label: 'The SPECTRA film: one SQL injection in auth.py, from scan to shipped fix.',
-//   failNote: 'The film could not load.',
-//
-//   // The section's own framing, unchanged. These sit above the stage and stay
-//   // in Ciridae's registers; only the player below them is SPECTRA.
-//   source: 'db.execute(query, (username,))',
-//   head: 'How a bug goes from found to shipped.',
-//   lede: [
-//     'Same four steps every time. Read the whole file before touching it, name the fault precisely enough to search for it, fix the cause instead of the symptom, then prove it with a test that fails without the fix. Thirty-three seconds here, one real SQL injection in auth.py.',
-//     'The step most people skip is the first one. A ticket names a symptom, and the line it points at is usually not the line at fault. I read the code around it until I can say what is wrong in one sentence, because a fix I cannot explain is a fix I cannot defend in review.',
-//   ],
-//   notes: [
-//     { k: '4', v: 'steps, same order, every bug' },
-//     { k: '1', v: 'root cause named before the first edit' },
-//     { k: '0', v: 'symptom patches left in the codebase' },
-//   ],
-//   stages: [
-//     { at: 0,     out: 7.17,  hud: 'ANALYZE',    num: '01/06', kicker: '01 · Analyze',
-//       line: 'One flagged query, fixed on screen',
-//       sub: 'auth.py from scan to fix: the joined string is flagged, then replaced with a placeholder.' },
-//     { at: 8.33,  out: 15.6,  hud: 'VIEW',       num: '02/06', kicker: '02 · View',
-//       line: 'Line 2 is flagged as SQL injection',
-//       sub: 'CWE-89. The name is joined straight into the query text.' },
-//     { at: 16,    out: 20.83, hud: 'GENERATE',   num: '03/06', kicker: '03 · Generate',
-//       line: 'A placeholder replaces the joined string',
-//       sub: 'The fix is written into that one line and nowhere else.' },
-//     { at: 21.07, out: 23.2,  hud: 'REVIEW',     num: '04/06', kicker: '04 · Review changes',
-//       line: 'The name now travels as data, never as SQL',
-//       sub: 'Check the before and after, then approve.' },
-//     { at: 23.4,  out: 27.27, hud: 'DELIVER',    num: '05/06', kicker: '05 · Deliver',
-//       line: 'One line changed, the rest left alone',
-//       sub: 'Take the fixed files as a separate set.' },
-//     { at: 27.53, out: 31.27, hud: 'REGENERATE', num: '06/06', kicker: '06 · Regenerate',
-//       line: 'Not the fix you wanted? Redo just this one',
-//       sub: 'Redo one fix without redoing the rest.' },
-//     // `fixed` drives three things the source also keys off it: the HUD dot goes
-//     // green, the caption takes the green glow, and the rail mark shows a tick.
-//     { at: 31.53, out: 33,    hud: 'FIXED',      num: '06/06', fixed: true,
-//       line: 'Fixed.',
-//       sub: 'One query closed, on real code.' },
-//   ],
-// };
-
-// PREVIOUS FILM SECTION, kept for reference. Its assets are still on disk
-// (public/film/auth-py-film-720p.mp4, -1080p.mp4, poster.webp).
-// export const film = {
-//   source: 'db.execute(query, (username,))',
-//   // REFRAMED. This section used to sell itself as a making-of about the video
-//   // (how it was directed, what the model got wrong). The footage was always the
-//   // right footage -- it is literally find-then-fix -- but the copy argued for
-//   // craft with AI tooling instead of for a method. It now argues for the
-//   // method. Originals kept below each replacement.
-//   // head: 'Thirty-three seconds about one line of SQL.',
-//   head: 'How a bug goes from found to shipped.',
-//   lede: [
-//     // 'A codebase appears, an injection hides in one line of it, the fix gets typed in, and the fixed code is shown like finished work. Four shots, one story, and the code stays readable from the first frame to the last.',
-//     'Same four steps every time. Read the whole file before touching it, name the fault precisely enough to search for it, fix the cause instead of the symptom, then prove it with a test that fails without the fix. Thirty-three seconds here, one real SQL injection in auth.py.',
-//     // 'I directed it with Higgsfield and Seedance 2.0, and I checked it the way I check any model output. Every take came back with something nobody asked for: a mouse pointer, a taskbar, a badge that read CEE-89. None of it made the cut.',
-//     'The step most people skip is the first one. A ticket names a symptom, and the line it points at is usually not the line at fault. I read the code around it until I can say what is wrong in one sentence, because a fix I cannot explain is a fix I cannot defend in review.',
-//   ],
-//   video: 'film/auth-py-film-720p.mp4',
-//   videoHd: 'film/auth-py-film-1080p.mp4',
-//   poster: 'film/poster.webp',
-//   // label: 'Film: an SQL injection in auth.py is found, fixed and shown as finished code',
-//   label: 'An SQL injection in auth.py: read, found, fixed and shipped',
-//   // 'Reveal' was the one film word in the set; the other three already read as
-//   // method. The lines were shot descriptions and are now the steps themselves.
-//   // { at: 0, stamp: '0:00', label: 'Reveal', line: 'The file tree wakes up and a scan starts on auth.py.' },
-//   // { at: 7.84, stamp: '0:08', label: 'Found', line: 'The concatenated query is flagged: SQL Injection, CWE-89.' },
-//   // { at: 15.48, stamp: '0:15', label: 'Fixed', line: 'A placeholder replaces the concatenation and the tests pass.' },
-//   // { at: 23.12, stamp: '0:23', label: 'Shipped', line: 'The fixed code floats in dark space and holds still.' },
-//   chapters: [
-//     { at: 0, stamp: '0:00', label: 'Read', line: 'Open the whole file, not the line in the ticket.' },
-//     { at: 7.84, stamp: '0:08', label: 'Found', line: 'Name it exactly. A concatenated query: SQL injection, CWE-89.' },
-//     { at: 15.48, stamp: '0:15', label: 'Fixed', line: 'Fix the cause. A bound parameter, not an escaped string, and the tests go green.' },
-//     { at: 23.12, stamp: '0:23', label: 'Shipped', line: 'Leave it readable. The next person to open this file is the real reviewer.' },
-//   ],
-//   // Film-production stats became method facts, same numeric rhythm.
-//   // { k: '4', v: 'shots, each anchored to a rendered still of the real code' },
-//   // { k: '1', v: 'camera move per shot, never two' },
-//   // { k: '0', v: 'invented characters left on screen' },
-//   notes: [
-//     { k: '4', v: 'steps, same order, every bug' },
-//     { k: '1', v: 'root cause named before the first edit' },
-//     { k: '0', v: 'symptom patches left in the codebase' },
-//   ],
-//   hdLabel: 'Watch it at 1080p, 31 MB',
-// };

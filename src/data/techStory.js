@@ -473,7 +473,7 @@ public class UserService {
       hi: 'architecture.',
       text: 'REST APIs in Spring Boot against MySQL, secured with Spring Security and JWT, and tuned for throughput.',
       caps: ['REST APIs', 'Spring Security', 'JWT', 'MySQL persistence', 'Layered services', 'Service architecture'],
-      evidence: 'REST APIs in Spring Boot with Spring Security at AAL Infotech.',
+      evidence: 'This is a demonstration of the Spring controller pattern.'
     },
   },
   // ── From the 2026 resume ──────────────────────────────────────────────────
@@ -705,7 +705,7 @@ def anomalies():
       hi: 'in Python.',
       text: 'Python for data pipelines and ML: scikit-learn on production telemetry, PyTorch prototypes on document data, and a Flask sidecar that serves models to the product.',
       caps: ['Python', 'Flask', 'Pandas and NumPy', 'scikit-learn', 'PyTorch fundamentals', 'Data pipelines'],
-      evidence: 'scikit-learn anomaly detection on database telemetry at iONE; PyTorch embedding prototypes at SISL Infotech; a Flask ML sidecar in Soft Wellness.',
+      evidence: 'Database telemetry analysis at iONE and educational model evaluation in Soft Wellness.'
     },
   },
 
@@ -799,7 +799,7 @@ jobs:
       hi: 'to AWS.',
       text: 'Pipelines that test, build an image and roll it out on every merge, so releases are routine rather than events.',
       caps: ['GitHub Actions', 'AWS', 'Docker images', 'Automated tests', 'Release discipline', 'Linux and Git'],
-      evidence: 'AWS, Docker and GitHub Actions CI/CD for three EESL production modules at GA Digital, with zero missed release deadlines.',
+      evidence: 'GitHub Actions for CI checks, including tests in the Eat Fit API repository.'
     },
   },
 
@@ -935,7 +935,7 @@ await server.connect(new StdioServerTransport());
       hi: 'agents.',
       text: 'Model Context Protocol servers that give agents structured tools instead of free-text prompts, served locally and over HTTP from one tool layer.',
       caps: ['Model Context Protocol', 'Tool and function calling', 'Agent orchestration', 'Multi-step workflows', 'stdio and HTTP transports', 'Mirrored REST API'],
-      evidence: '17 MCP tools in Soft Wellness over Streamable HTTP and stdio, API-key protected, with FHIR patient context in each call.',
+      evidence: 'Soft Wellness exposes both fixed and generated tools through MCP over stdio and Streamable HTTP.'
     },
   },
 };

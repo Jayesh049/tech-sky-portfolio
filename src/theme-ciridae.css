@@ -1055,3 +1055,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .sq-hero__media[data-parallax] { transform: none !important; }
 }
+
+/* Keep small date labels legible on the graphite project cards. */
+.proj-kind .proj-year { color: #ffc18e; }

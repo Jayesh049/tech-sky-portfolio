@@ -12,9 +12,8 @@
 export default function NewsBar({
   items = [
     'Available',
-    '15-day notice',
     'Open to remote AI roles',
-    'Delhi NCR, India',
+    'Noida, India',
     'UTC+5:30',
   ],
   // RETIRED. The bar is the system's voice, not a place to sell: the header
@@ -24,7 +23,7 @@ export default function NewsBar({
   // cta = 'Start now',
 }) {
   return (
-    <div className="newsbar">
+    <div className="newsbar" role="region" aria-label="Work preferences">
       <div className="newsbar__in">
         <p className="newsbar__ticker sys">
           {items.map((t, i) => (

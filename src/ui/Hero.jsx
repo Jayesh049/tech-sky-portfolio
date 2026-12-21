@@ -330,10 +330,10 @@ export default function Hero() {
             <span className="pip" aria-hidden="true" />
             {profile.available}
           </p>
-          <h1 className="hero-h1">
+          <h2 className="hero-h1">
             {h1a}
             <span className="hero-hi">{h1b}</span>
-          </h1>
+          </h2>
           <p className="hero-sub">{profile.heroSub}</p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={profile.cta.href}>

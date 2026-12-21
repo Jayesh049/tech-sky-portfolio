@@ -15,7 +15,7 @@ import { profile } from '../data/profile.js';
 const FIELDS = [
   { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name', rows: 0 },
   { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email', rows: 0 },
-  { name: 'message', label: 'What needs building, and what is going wrong', type: 'text', autoComplete: 'off', rows: 5 },
+  { name: 'message', label: 'Your message', type: 'text', autoComplete: 'off', rows: 5 },
 ];
 
 export default function ContactForm({ onClose }) {
@@ -50,6 +50,7 @@ export default function ContactForm({ onClose }) {
     try {
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
+        signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
@@ -70,7 +71,7 @@ export default function ContactForm({ onClose }) {
       }
     } catch {
       setStatus('error');
-      setError('The message could not be sent. Your connection may be blocking it.');
+      setError('Delivery could not be confirmed. Please try email.');
     }
   };
 
@@ -79,7 +80,7 @@ export default function ContactForm({ onClose }) {
       <div className="cf cf-done" role="status">
         <p className="cf-done-h">Sent. Thank you.</p>
         <p className="cf-done-p">
-          It is in my inbox and I answer every one, usually the same day.
+          The form service accepted your message.
         </p>
         <button type="button" className="btn btn-ghost cf-btn" onClick={onClose}>
           Close
